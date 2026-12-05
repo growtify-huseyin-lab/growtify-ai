@@ -711,8 +711,10 @@
     "title": "Saved",
     "individualEmail": "Updated Notification settings for : {label}",
     "individualPush": "Updated Notification settings for : {label}",
+    "individualInApp": "Updated Notification settings for : {label}",
     "allEmailMaster": "All email notifications were updated.",
-    "allPushMaster": "All push notifications were updated."
+    "allPushMaster": "All push notifications were updated.",
+    "allInAppMaster": "All in-app notifications were updated."
    },
    "error": {
     "loadFailed": "Failed to load notification preferences",
@@ -732,6 +734,7 @@
    "notificationType": "Notification type",
    "enableEmailForGroup": "Enable email for this group",
    "enablePushForGroup": "Enable push for this group",
+   "enableInAppForGroup": "Enable in-app for this group",
    "saveAndCopyTo": "Save and copy to…",
    "communitiesListEmpty": "You’re not a member of any active communities yet.",
    "sort": "Sort",
@@ -761,9 +764,12 @@
    "tabsAriaLabel": "Notification categories",
    "emailColumn": "Email",
    "pushColumn": "Push",
+   "inAppColumn": "In-app",
    "emailNotificationNotAvailable": "Email notifications are not available for this alert.",
    "pushNotificationNotAvailable": "Push notifications are not available for this alert.",
+   "inAppNotificationNotAvailable": "In-app notifications are not available for this alert.",
    "pauseAll": "Pause all",
+   "allInAppNotificationsDescription": "Receive all in-app notifications",
    "loading": "Loading notification preferences...",
    "badgeIssued": "Badge issued",
    "welcomeBadgeIssued": "Welcome badge issued",
@@ -1525,6 +1531,7 @@
     "reference": "Reference: {ref}"
    }
   },
+  "pageDoesNotSupportDarkTheme": "This page does not support dark theme.",
   "uploading": "Uploading...",
   "pagination": {
    "rows_per_page": "Rows per page",
@@ -1713,6 +1720,11 @@
   "errors": {
    "recipientChatDisabled": "This user has disabled chats.",
    "unableToStartConversation": "Unable to start this conversation."
+  },
+  "download": {
+   "videoDownloading": "Video is downloading",
+   "mediaDownloading": "Downloading attachment",
+   "downloadFailed": "Download failed"
   }
  },
  "media": {
@@ -2477,6 +2489,7 @@
    "users": "Users",
    "enrollNow": "Enroll now",
    "paymentFailed": "Payment failed",
+   "accessPreparing": "Your payment was received. Course access is still being prepared.",
    "free": "Free"
   }
  },

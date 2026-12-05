@@ -21,10 +21,10 @@ bu dosyanın o anki özetidir.
 
 | Bileşen | Nerede | Güncel sürüm | Durum |
 |---|---|---|---|
-| Öğrenci paneli | panel.growtify.ai (GHL Client Portal) | **2.5.1** | Yayında |
+| Öğrenci paneli | panel.growtify.ai (GHL Client Portal) | **2.5.2** | Yayında |
 | Ödeme sayfası | odeme.growtify.app (GHL ödeme linki) | **1.2.0** | Yayında (2026-11-02, Worker 9c3284d1) |
 | Program satın alma sayfası | panel.growtify.ai/courses/offers/* | **1.1.0** | Yayında |
-| CRM | Growtify.app CRM (admin.growtify.app) | **1.26.1** | Yayında — varsayılan Türkçe (Harrington Housing ve Rentser İngilizce) |
+| CRM | Growtify.app CRM (admin.growtify.app) | **1.27.0** | Yayında — varsayılan Türkçe (Harrington Housing ve Rentser İngilizce) |
 | CRM iframe ekranları: takvim ayarları, İşletme Profili, E-posta Hizmetleri, Otomasyon, E-postalar, Satış Ortaklığı, Sohbet Sağlayıcıları | crm-takvim / crm-ayarlar / crm-eposta / crm-otomasyon / crm-epostalar / crm-ortaklik / crm-sohbet .growtify.app (workers/crm-frames) | **1.4.3** | Yayında |
 | Yapay Zeka Stüdyosu | crm-studyo.growtify.app (leadgen-vibe-ai-builder) | **1.6.0** | Yayında |
 | Form / Anket / Test oluşturucu | crm-formlar.growtify.app (leadgen-apps-form-survey-builder) | **1.6.3** | Yayında |
@@ -36,6 +36,11 @@ bu dosyanın o anki özetidir.
 ## Değişiklik kaydı
 
 ### CRM (Growtify.app CRM)
+- **1.27.0** — 2026-12-05 — Uçtan uca kontrol (CEO: "tüm sistemi uçtan uca kontrol et"). Gömülü ekranlar 127 (iş akışı 84:
+  iş akışı haritası/erişim, e-posta 25, stüdyo 9, sayfa 8, ortaklık 1); ana ekran tam tarama 2.077 anahtar (1.580 mevcut
+  Türkçe, 497 yeni: Laboratuvar özellik listesi 204, WhatsApp işletme kullanıcı adı 73, numara satın alma 52, itibar,
+  Superagents, Voice AI tuşlama/DTMF, fırsat aşama süreleri, Uygulama Pazarı). Doğrulama 0 hata. Canlı kontrol: ödeme
+  sayfası, Temel/Tam satın alma sayfaları (9.999 / 49.000 TL) ve öğrenci paneli temiz.
 - **1.26.1** — 2026-11-27 — Yapay Zeka Ajanları üst sekmesi "AI Usage" → "Yapay Zeka Kullanımı".
 - **1.26.0** — 2026-11-27 — Ana ekran tam tarama (126 sayfa, Türkçe modda): **4.122 anahtar**, 1.261'i mevcut
   Türkçeyle eşleşti, 2.861 yeni: **Superagents** (623: ajan, alt ajan, rutin, bilgisayar, Güvenli Depo), reklam yayınlamada
@@ -484,6 +489,8 @@ bu dosyanın o anki özetidir.
   hatırlanır). CEO'nun CRM sekmesinde dosya yükleme yöntemiyle doğrulandı; yayında değil.
 
 ### Öğrenci paneli (panel.growtify.ai)
+- **2.5.2** — 2026-12-05 — GHL: 11 yeni metin (uygulama içi bildirim tercihleri, sohbette indirme durumu, satın alma sonrası
+  "Kurs erişimin hazırlanıyor"). Panel bekçisi #272.
 - **2.5.1** — 2026-11-27 — GHL: 4 yeni + 6 değişen metin (satış ortaklığı hakediş vadeleri "Net-30" → "Ay bitiminden
   30 gün sonra", sertifika önizleme, kopyalama hatası, tepkiler "Tümü"). Panel bekçisi #267.
 - **2.5.0** — 2026-11-19 — GHL güncellemesi: 60 yeni + 9 değişen metin. Satış ortaklığı **onay formu** akışı (hakediş
