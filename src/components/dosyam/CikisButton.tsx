@@ -7,7 +7,7 @@ export default function CikisButton() {
         await fetch("/api/dosyam/cikis", { method: "POST" });
         window.location.href = "/dosyam";
       }}
-      className="text-sm text-gray-500 underline"
+      className="text-sm text-gray-500 dark:text-slate-400 underline"
     >
       Çıkış
     </button>

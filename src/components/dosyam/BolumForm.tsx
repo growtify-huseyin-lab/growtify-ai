@@ -67,7 +67,7 @@ function Field({ f, value, onChange, disabled, max }: { f: FieldDef; value: Val;
         <ol className="space-y-2">
           {Array.from({ length: n }, (_, i) => (
             <li key={i} className="flex items-center gap-2">
-              <span className="w-6 text-right text-sm text-gray-400">{i + 1}.</span>
+              <span className="w-6 text-right text-sm text-gray-400 dark:text-slate-500">{i + 1}.</span>
               <input
                 className={input}
                 disabled={disabled}
@@ -90,11 +90,11 @@ function Field({ f, value, onChange, disabled, max }: { f: FieldDef; value: Val;
       return (
         <div className="space-y-3">
           {Array.from({ length: n }, (_, i) => (
-            <div key={i} className="rounded-xl border border-gray-200 p-3">
-              <p className="mb-2 text-xs font-semibold text-gray-500">{f.satirlar?.[i] ?? `${i + 1}. satır`}</p>
+            <div key={i} className="rounded-xl border border-gray-200 dark:border-slate-700 p-3">
+              <p className="mb-2 text-xs font-semibold text-gray-500 dark:text-slate-400">{f.satirlar?.[i] ?? `${i + 1}. satır`}</p>
               <div className="grid gap-2 sm:grid-cols-2">
                 {cols.map((c) => (
-                  <label key={c.anahtar} className="block text-xs text-gray-600">
+                  <label key={c.anahtar} className="block text-xs text-gray-600 dark:text-slate-400">
                     {c.etiket}
                     <Field
                       f={c}
@@ -222,18 +222,18 @@ export default function BolumForm({ id, fields, refs, initial, version, status, 
       {asistanVar && !asistanAcik && (
         <button
           onClick={() => setAsistanAcik(true)}
-          className="w-full rounded-2xl border border-[#5d47f0]/30 bg-[#5d47f0]/5 p-4 text-left"
+          className="w-full rounded-2xl border border-[#5d47f0]/30 bg-[#5d47f0]/5 dark:bg-[#5d47f0]/15 p-4 text-left"
         >
-          <p className="font-semibold text-[#5d47f0]">Asistanla çalış →</p>
-          <p className="text-sm text-gray-600">Sana soru sorarak bu bölümü birlikte çıkaralım. Taslağı sen onaylarsın.</p>
+          <p className="font-semibold text-[#5d47f0] dark:text-[#9886fe]">Asistanla çalış →</p>
+          <p className="text-sm text-gray-600 dark:text-slate-400">Sana soru sorarak bu bölümü birlikte çıkaralım. Taslağı sen onaylarsın.</p>
         </button>
       )}
       {yalnizOlcum && !readOnly && (
-        <p className="rounded-xl bg-amber-50 p-4 text-sm text-amber-800">
+        <p className="rounded-xl bg-amber-50 dark:bg-amber-500/10 p-4 text-sm text-amber-800 dark:text-amber-300">
           Program süren doldu; bu bölümde yalnız sonucu gördükten sonra doldurulan alanları {yalnizOlcum} tarihine kadar yazabilirsin.
         </p>
       )}
-      <p className="text-sm text-gray-500">
+      <p className="text-sm text-gray-500 dark:text-slate-400">
         {durum === "onayli" && !degisti
           ? `✓ Onaylı${onayTarihi ? ` · ${new Date(onayTarihi).toLocaleDateString("tr-TR")}` : ""}`
           : durum === "taslak" || degisti
@@ -243,13 +243,13 @@ export default function BolumForm({ id, fields, refs, initial, version, status, 
       {fields.map((f) => (
         <div key={f.anahtar} className={eksik.includes(f.anahtar) ? "rounded-xl ring-2 ring-red-300 p-2 -m-2" : ""}>
           {f.soru && <p className="mb-0.5 text-xs font-medium uppercase tracking-wide text-[#5d47f0]/70">{f.etiket}</p>}
-          <p className="font-semibold text-[#232323]">
+          <p className="font-semibold text-[#232323] dark:text-slate-100">
             {f.soru ?? f.etiket}
             {f.zorunlu && !f.sonradan_doldurulur ? <span className="text-red-500"> *</span> : null}
           </p>
-          {f.aciklama && <p className="text-sm text-gray-600">{f.aciklama}</p>}
-          {f.olcu && <p className="mb-2 text-xs text-gray-400">{f.aciklama ? `Uzunluk: ${f.olcu}` : f.olcu}</p>}
-          {f.sonradan_doldurulur && <p className="mb-2 text-xs text-gray-400">Bunu sonra, sonucu gördüğünde doldurursun.</p>}
+          {f.aciklama && <p className="text-sm text-gray-600 dark:text-slate-400">{f.aciklama}</p>}
+          {f.olcu && <p className="mb-2 text-xs text-gray-400 dark:text-slate-500">{f.aciklama ? `Uzunluk: ${f.olcu}` : f.olcu}</p>}
+          {f.sonradan_doldurulur && <p className="mb-2 text-xs text-gray-400 dark:text-slate-500">Bunu sonra, sonucu gördüğünde doldurursun.</p>}
           {f.tur !== "referans" && f.referans && <KaynakKutusu f={f} refs={refs} />}
           {f.tur === "referans" ? (
             <KaynakKutusu f={f} refs={refs} />
@@ -268,9 +268,9 @@ export default function BolumForm({ id, fields, refs, initial, version, status, 
         </div>
       ))}
       {tekParca && (
-        <div className="rounded-2xl border border-[#5d47f0]/30 bg-[#5d47f0]/5 p-4">
-          <p className="font-semibold text-[#232323]">Kendi yapay zekâna taşı</p>
-          <p className="mb-3 text-sm text-gray-600">
+        <div className="rounded-2xl border border-[#5d47f0]/30 bg-[#5d47f0]/5 dark:bg-[#5d47f0]/15 p-4">
+          <p className="font-semibold text-[#232323] dark:text-slate-100">Kendi yapay zekâna taşı</p>
+          <p className="mb-3 text-sm text-gray-600 dark:text-slate-400">
             Dosyanın tamamı tek metin olarak kopyalanır; kendi yapay zekânın proje ya da talimat alanına yapıştır.
           </p>
           <button
@@ -292,10 +292,10 @@ export default function BolumForm({ id, fields, refs, initial, version, status, 
         </div>
       )}
       {readOnly ? (
-        <p className="rounded-xl bg-amber-50 p-4 text-sm text-amber-800">Dosyan şu an salt okunur: görüntüleyebilir ve kopyalayabilirsin.</p>
+        <p className="rounded-xl bg-amber-50 dark:bg-amber-500/10 p-4 text-sm text-amber-800 dark:text-amber-300">Dosyan şu an salt okunur: görüntüleyebilir ve kopyalayabilirsin.</p>
       ) : (
-        <div className="sticky bottom-0 -mx-4 flex gap-3 border-t border-gray-100 bg-white/95 px-4 py-3 backdrop-blur">
-          <button onClick={taslak} disabled={bekle} className="flex-1 rounded-xl border border-gray-300 py-3 font-semibold text-gray-700 disabled:opacity-60">
+        <div className="sticky bottom-0 -mx-4 flex gap-3 border-t border-gray-100 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 px-4 py-3 backdrop-blur">
+          <button onClick={taslak} disabled={bekle} className="flex-1 rounded-xl border border-gray-300 dark:border-slate-700 py-3 font-semibold text-gray-700 dark:text-slate-300 disabled:opacity-60">
             Taslağı kaydet
           </button>
           <button
@@ -308,7 +308,7 @@ export default function BolumForm({ id, fields, refs, initial, version, status, 
           </button>
         </div>
       )}
-      {mesaj && <p className="whitespace-pre-line rounded-xl bg-gray-50 p-4 text-sm text-gray-700">{mesaj}</p>}
+      {mesaj && <p className="whitespace-pre-line rounded-xl bg-gray-50 dark:bg-slate-800/60 p-4 text-sm text-gray-700 dark:text-slate-300">{mesaj}</p>}
     </div>
     {asistanVar && (
       <AsistanPanel
@@ -340,5 +340,5 @@ function KaynakKutusu({ f, refs }: { f: FieldDef; refs: Record<string, string> }
   const kaynak = f.kaynak_alanlar ?? [];
   const metin = kaynak.map((k) => refs[k]).filter(Boolean).join("\n\n");
   const bos = kaynak.some((k) => k.startsWith("G1")) ? "G testini çözdüğünde buraya gelir." : "Kaynak bölüm onaylanınca buraya gelir.";
-  return <p className="mb-2 whitespace-pre-line rounded-xl bg-gray-50 p-3 text-sm text-gray-700">{metin || bos}</p>;
+  return <p className="mb-2 whitespace-pre-line rounded-xl bg-gray-50 dark:bg-slate-800/60 p-3 text-sm text-gray-700 dark:text-slate-300">{metin || bos}</p>;
 }

@@ -12,6 +12,10 @@
 //   PUT  /v1/me/sections/:id                 {data, expected_version?}
 //   POST /v1/me/sections/:id/approve         {version, outbox[]}
 //   GET  /v1/me/weeks | PUT /v1/me/weeks/:week_start {data, note, outbox[]}
+//   GET  /v1/me/kazanim | PUT /v1/me/kazanim/:week_start {metin, dakika}            (panel: haftalık kazanım)
+//   GET  /v1/me/admin                        (yönetici mi?)  — aşağıdakiler yalnız yönetici, her okuma audit_log'a:
+//   GET  /v1/me/admin/students | GET /v1/me/admin/students/:id | POST /v1/me/admin/students/:id/notes {body}
+//   GET  /v1/me/admin/feed/:kind             (kazanim | notlar | onaylar | buyume | asistan | kayit)
 //   GET  /v1/me/sections/:id/chats | POST /v1/me/sections/:id/chats       (asistan sohbetleri, bölüm başına 5)
 //   GET  /v1/me/chats/:id | POST /v1/me/chats/:id/turn {expected_seq, messages[], usage} | POST /v1/me/chats/:id/delete
 //   GET  /v1/me/usage | POST /v1/me/usage/add | GET /v1/usage/global                               (kota ve günlük harcama)
@@ -27,6 +31,12 @@ import {
   type OutboxItem,
   StudentScope,
   WriteError,
+  addMentorNote,
+  adminFeed,
+  adminStudentDetail,
+  adminStudents,
+  audit,
+  isAdminContact,
   claimOutbox,
   completeOutbox,
   consumeAuthCode,
@@ -51,6 +61,7 @@ export interface Env {
   YEDEK?: R2Like;
   DOSYAM_HMAC_KEY: string;
   DOSYAM_HMAC_KEY_PREV?: string;
+  DOSYAM_ADMIN_CONTACTS?: string; // virgüllü GHL kişi kimlikleri (secret)
 }
 
 const MAX_BODY = 512 * 1024;
@@ -58,6 +69,10 @@ const CHAT_MAX_PER_SECTION = 5; // CEO 2026-10-23
 const SECTION_RE = /^[A-Z_]{1,16}[0-9]{0,2}[A-Z]?$/;
 const HEX64 = /^[0-9a-f]{64}$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const UUID_RE = /^[0-9a-f-]{36}$/;
+const FEEDS = ["kazanim", "notlar", "onaylar", "buyume", "asistan", "kayit"] as const;
+const KAZANIM_MAX = 300;
+const DAKIKA_MAX = 7 * 24 * 60;
 
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8" } });
@@ -280,6 +295,57 @@ async function route(
         );
         return json(200, { ok: true });
       }
+    }
+
+    if (method === "GET" && path === "/v1/me/kazanim") return json(200, { ok: true, kazanim: await scope.listKazanim(12) });
+    const kz = path.match(/^\/v1\/me\/kazanim\/(\d{4}-\d{2}-\d{2})$/);
+    if (kz && method === "PUT") {
+      const d = new Date(`${kz[1]}T00:00:00Z`);
+      const metin = str("metin").trim();
+      const dakika = Number(body.dakika ?? 0);
+      if (Number.isNaN(d.getTime()) || d.getUTCDay() !== 1) return err(400, "gecersiz_hafta");
+      if (!metin || metin.length > KAZANIM_MAX || !Number.isInteger(dakika) || dakika < 0 || dakika > DAKIKA_MAX) {
+        return err(400, "gecersiz_kazanim");
+      }
+      await scope.upsertKazanim(kz[1], metin, dakika, nowMs);
+      return json(200, { ok: true });
+    }
+
+    // --- yönetici (mentorluk) ---
+    if (path === "/v1/me/admin" && method === "GET") {
+      return json(200, { ok: true, admin: isAdminContact(env.DOSYAM_ADMIN_CONTACTS, scope.student.ghl_contact_id) });
+    }
+    if (path.startsWith("/v1/me/admin/")) {
+      if (!isAdminContact(env.DOSYAM_ADMIN_CONTACTS, scope.student.ghl_contact_id)) return err(403, "yetki_yok");
+      const actor = scope.student.id;
+      if (method === "GET" && path === "/v1/me/admin/students") {
+        await audit(db, actor, "liste", null, null, nowMs);
+        return json(200, { ok: true, students: await adminStudents(db, nowMs), usage_today: await usageGlobal(db, nowMs) });
+      }
+      const ad = path.match(/^\/v1\/me\/admin\/students\/([0-9a-f-]{36})(\/notes)?$/);
+      if (ad && UUID_RE.test(ad[1])) {
+        if (method === "GET" && !ad[2]) {
+          const detail = await adminStudentDetail(db, ad[1], nowMs);
+          if (!detail) return err(404, "ogrenci_yok");
+          await audit(db, actor, "ogrenci_goruntule", ad[1], null, nowMs);
+          return json(200, { ok: true, ...detail });
+        }
+        if (method === "POST" && ad[2]) {
+          const note = str("body").trim();
+          if (!note || note.length > 4000) return err(400, "gecersiz_not");
+          if (!(await StudentScope.open(db, ad[1]))) return err(404, "ogrenci_yok");
+          const id = await addMentorNote(db, ad[1], actor, note, nowMs);
+          await audit(db, actor, "not_ekle", ad[1], null, nowMs);
+          return json(200, { ok: true, id });
+        }
+      }
+      const fd = path.match(/^\/v1\/me\/admin\/feed\/([a-z]+)$/);
+      if (fd && method === "GET" && (FEEDS as readonly string[]).includes(fd[1])) {
+        const kind = fd[1] as (typeof FEEDS)[number];
+        await audit(db, actor, `liste_${kind}`, null, null, nowMs);
+        return json(200, { ok: true, rows: await adminFeed(db, kind), ...(kind === "asistan" ? { usage_today: await usageGlobal(db, nowMs) } : {}) });
+      }
+      return err(404, "yok");
     }
 
     const wk = path.match(/^\/v1\/me\/weeks\/(\d{4}-\d{2}-\d{2})$/);

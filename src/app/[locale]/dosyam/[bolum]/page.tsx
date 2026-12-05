@@ -9,6 +9,9 @@ import { currentStudent } from "@/lib/dosyam/session";
 import BolumForm from "@/components/dosyam/BolumForm";
 import { hasAssistant } from "@/lib/dosyam/prompts";
 import { g1Refs } from "@/lib/dosyam/g1-refs";
+import { ogrenciKabuk } from "@/lib/dosyam/panel-data";
+import { PAKET_ETIKET, PANEL_ADI, slugify } from "@/lib/dosyam/panel";
+import PanelShell from "@/components/dosyam/panel/PanelShell";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Çalışma Dosyam", robots: { index: false, follow: false } };
@@ -30,10 +33,11 @@ export default async function BolumPage({
   const student = await refreshFree(oturum);
   if (!sectionAllowed(student.package, bolum)) redirect("/dosyam");
 
-  const [cur, all] = await Promise.all([
+  const [cur, kabuk] = await Promise.all([
     dosyamApi<{ latest: Submission | null; approved: Submission | null }>("GET", `/v1/me/sections/${bolum}`, { student: student.id }),
-    dosyamApi<{ sections: Submission[] }>("GET", "/v1/me/sections", { student: student.id }),
+    ogrenciKabuk(student),
   ]);
+  const all = { body: { sections: kabuk.subs } };
   const latest = cur.body.latest;
 
   // Referans alanları: başka bölümlerin son ONAYLI değerleri ("R2.kime_kime_degil").
@@ -69,19 +73,25 @@ export default async function BolumPage({
   );
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-10">
+    <PanelShell
+      ad={student.first_name ?? PANEL_ADI}
+      altBaslik={`Growtify AI · GROWT ${PAKET_ETIKET[student.package]}`}
+      nav={kabuk.nav}
+      active={`modul:${slugify(section.modul)}`}
+      asistanHref={kabuk.asistanHref}
+    >
       <BolumForm
         ust={
           <div>
-            <Link href="/dosyam" className="text-sm text-gray-500">
-              ← Çalışma Dosyam
+            <Link href={`/dosyam/dosya/${slugify(section.modul)}`} className="text-sm text-gray-500 dark:text-slate-400">
+              ← {section.modul}
             </Link>
-            <p className="mt-4 text-xs uppercase tracking-wide text-gray-400">
+            <p className="mt-4 text-xs uppercase tracking-wide text-gray-400 dark:text-slate-500">
               {section.modul} · {Array.isArray(section.ders) ? section.ders.join(", ") : section.ders}
             </p>
-            <h1 className="mb-2 text-2xl font-bold text-[#232323]">{section.baslik}</h1>
+            <h1 className="mb-2 text-2xl font-bold text-[#232323] dark:text-slate-100">{section.baslik}</h1>
             {eksikBagimli.length > 0 && (
-              <p className="mb-6 rounded-xl bg-blue-50 p-3 text-sm text-blue-800">
+              <p className="mb-6 rounded-xl bg-blue-50 dark:bg-blue-500/10 p-3 text-sm text-blue-800 dark:text-blue-300">
                 Bu bölüm şunlara dayanıyor: {eksikBagimli.join(", ")}. Önce onları onaylarsan burası daha kolay olur.
               </p>
             )}
@@ -100,6 +110,6 @@ export default async function BolumPage({
         yalnizOlcum={student.mode === "olcum" ? olcumBitis(student.temel_baslangic).toLocaleDateString("tr-TR") : undefined}
         asistan={student.mode === "aktif" && hasAssistant(section.anahtar) && Boolean(process.env.DOSYAM_ANTHROPIC_API_KEY)}
       />
-    </main>
+    </PanelShell>
   );
 }

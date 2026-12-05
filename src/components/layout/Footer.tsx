@@ -1,5 +1,8 @@
 "use client";
 
+import { usePathname } from "next/navigation";
+import { isPanelPath } from "@/lib/dosyam/panel-path";
+
 import { Link } from "@/i18n/navigation";
 import { useTranslations, useLocale } from "next-intl";
 import { Container } from "@/components/ui/Container";
@@ -25,6 +28,7 @@ const FOOTER_EN_PATHS: Record<string, string> = {
 };
 
 export function Footer() {
+  const pathname = usePathname();
   const t = useTranslations("FooterC");
   const locale = useLocale();
   const locHref = (href: string) =>
@@ -70,6 +74,8 @@ export function Footer() {
     },
   ];
 
+  // Kişisel panel (/dosyam) kendi üst çubuğu ve menüsüyle tam ekran açılır; site çerçevesi gizlenir.
+  if (isPanelPath(pathname)) return null;
   return (
     <footer className="border-t border-gray-100 dark:border-dark-border bg-dark text-white">
       <Container className="py-12">
