@@ -67,15 +67,15 @@ export default function GirisForm({ ipucu, devam, baslik = "Çalışma Dosyam", 
 
   return (
     <div className="mx-auto max-w-md px-4 py-16">
-      <h1 className="text-3xl font-bold text-[#232323] mb-3">{baslik}</h1>
-      <p className="text-gray-600 leading-relaxed mb-8">
+      <h1 className="text-3xl font-bold text-[#232323] dark:text-slate-100 mb-3">{baslik}</h1>
+      <p className="text-gray-600 dark:text-slate-400 leading-relaxed mb-8">
         {aciklama ??
           "Derslerde ürettiğin her şey burada: kimliğin, teklifin, kurulum haritan, Büyüme Döngüm. Programa kayıtlı e-postanla gir."}
       </p>
-      {adim === "bekle" && <p className="text-gray-500">Giriş kodun gönderiliyor…</p>}
+      {adim === "bekle" && <p className="text-gray-500 dark:text-slate-400">Giriş kodun gönderiliyor…</p>}
       {adim === "email" && (
         <form onSubmit={kodIste} className="space-y-4">
-          <label className="block text-sm font-medium text-gray-700">
+          <label className="block text-sm font-medium text-gray-700 dark:text-slate-300">
             E-posta
             <input
               type="email"
@@ -83,7 +83,7 @@ export default function GirisForm({ ipucu, devam, baslik = "Çalışma Dosyam", 
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-gray-300 px-4 py-3 text-base focus:border-[#5d47f0] focus:outline-none"
+              className="mt-1 w-full rounded-xl border border-gray-300 dark:border-slate-700 px-4 py-3 text-base focus:border-[#5d47f0] focus:outline-none"
             />
           </label>
           <button disabled={bekle} className="w-full rounded-xl py-3 font-semibold text-white disabled:opacity-60" style={{ background: PRIMARY }}>
@@ -93,7 +93,7 @@ export default function GirisForm({ ipucu, devam, baslik = "Çalışma Dosyam", 
       )}
       {adim === "kod" && (
         <form onSubmit={dogrula} className="space-y-4">
-          <label className="block text-sm font-medium text-gray-700">
+          <label className="block text-sm font-medium text-gray-700 dark:text-slate-300">
             E-postana gelen 6 haneli kod
             <input
               inputMode="numeric"
@@ -103,7 +103,7 @@ export default function GirisForm({ ipucu, devam, baslik = "Çalışma Dosyam", 
               required
               value={kod}
               onChange={(e) => setKod(e.target.value.replace(/\D/g, ""))}
-              className="mt-1 w-full rounded-xl border border-gray-300 px-4 py-3 text-2xl tracking-[0.5em] focus:border-[#5d47f0] focus:outline-none"
+              className="mt-1 w-full rounded-xl border border-gray-300 dark:border-slate-700 px-4 py-3 text-2xl tracking-[0.5em] focus:border-[#5d47f0] focus:outline-none"
             />
           </label>
           <button disabled={bekle || kod.length !== 6} className="w-full rounded-xl py-3 font-semibold text-white disabled:opacity-60" style={{ background: PRIMARY }}>
@@ -115,14 +115,14 @@ export default function GirisForm({ ipucu, devam, baslik = "Çalışma Dosyam", 
               setAdim("email");
               setKod("");
             }}
-            className="w-full text-sm text-gray-500 underline"
+            className="w-full text-sm text-gray-500 dark:text-slate-400 underline"
           >
             Başka e-posta / yeni kod
           </button>
         </form>
       )}
-      {mesaj && <p className="mt-6 rounded-xl bg-gray-50 p-4 text-sm text-gray-700">{mesaj}</p>}
-      <p className="mt-8 text-xs text-gray-400">Bir kez giriş yaptığında bu tarayıcı seni program boyunca hatırlar.</p>
+      {mesaj && <p className="mt-6 rounded-xl bg-gray-50 dark:bg-slate-800/60 p-4 text-sm text-gray-700 dark:text-slate-300">{mesaj}</p>}
+      <p className="mt-8 text-xs text-gray-400 dark:text-slate-500">Bir kez giriş yaptığında bu tarayıcı seni program boyunca hatırlar.</p>
     </div>
   );
 }

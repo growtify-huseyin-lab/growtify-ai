@@ -1,5 +1,8 @@
 "use client";
 
+import { usePathname } from "next/navigation";
+import { isPanelPath } from "@/lib/dosyam/panel-path";
+
 import { Link } from "@/i18n/navigation";
 import { useState } from "react";
 import { Menu, X, Moon, Sun } from "lucide-react";
@@ -12,11 +15,14 @@ import { useNavLinks } from "@/lib/constants-hooks";
 import { useTheme } from "@/components/ThemeProvider";
 
 export function Header() {
+  const pathname = usePathname();
   const NAV_LINKS = useNavLinks();
   const [mobileOpen, setMobileOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
   const t = useTranslations("HeaderC");
 
+  // Kişisel panel (/dosyam) kendi üst çubuğu ve menüsüyle tam ekran açılır; site çerçevesi gizlenir.
+  if (isPanelPath(pathname)) return null;
   return (
     <header className="sticky top-0 z-50 border-b border-gray-100 dark:border-dark-border bg-white/95 dark:bg-dark-bg/95 backdrop-blur-sm transition-colors">
       <Container>

@@ -71,3 +71,27 @@ export async function allow(key: string, limit: number, windowSec: number): Prom
     return false;
   }
 }
+
+export interface Kazanim {
+  week_start: string;
+  metin: string;
+  dakika: number;
+  updated_at: string;
+}
+
+// Yönetici ekranı (Worker /v1/me/admin/*): her okuma Worker'da audit_log'a yazılır.
+export interface AdminStudentRow {
+  id: string;
+  ghl_contact_id: string;
+  first_name: string | null;
+  package: DosyamStudent["package"];
+  temel_baslangic: string;
+  tam_bitis: string | null;
+  mode: DosyamStudent["mode"];
+  onayli: number;
+  son_onay: string | null;
+  son_hareket: string | null;
+  son_kazanim: string | null;
+  son_kazanim_hafta: string | null;
+  son_kazanim_dakika: number | null;
+}

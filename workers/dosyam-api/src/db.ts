@@ -222,6 +222,13 @@ export interface OutboxItem {
   idempotency_key: string;
 }
 
+export interface Kazanim {
+  week_start: string;
+  metin: string;
+  dakika: number;
+  updated_at: string;
+}
+
 export class WriteError extends Error {
   constructor(public code: "salt_okunur" | "surum_cakismasi" | "taslak_yok" | "sohbet_siniri" | "sohbet_yok") {
     super(code);
@@ -353,6 +360,31 @@ export class StudentScope {
         .bind(uuid(), this.id, weekStart, JSON.stringify(data), note, now, now),
       ...outbox.map((o) => this.outboxStmt(o, nowMs)),
     ]);
+  }
+
+  // --- haftalık kazanım (panel) ----------------------------------------------------
+
+  async listKazanim(limit = 12): Promise<Kazanim[]> {
+    const { results } = await this.db
+      .prepare(`SELECT week_start, metin, dakika, updated_at FROM kazanim_weeks WHERE student_id = ? ORDER BY week_start DESC LIMIT ?`)
+      .bind(this.id, limit)
+      .all<Kazanim>();
+    return results;
+  }
+
+  // Ölçüm penceresinde de yazılır; Free'de ilk 30 gün (effectiveMode aktif) (CEO 2026-12-05).
+  async upsertKazanim(weekStart: string, metin: string, dakika: number, nowMs: number): Promise<void> {
+    this.assertWritable(nowMs, true);
+    const now = iso(nowMs);
+    await this.db
+      .prepare(
+        `INSERT INTO kazanim_weeks (id, student_id, week_start, metin, dakika, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT (student_id, week_start) DO UPDATE SET
+           metin = excluded.metin, dakika = excluded.dakika, updated_at = excluded.updated_at`,
+      )
+      .bind(uuid(), this.id, weekStart, metin, dakika, now, now)
+      .run();
   }
 
   // --- asistan sohbetleri --------------------------------------------------------
@@ -564,4 +596,118 @@ export async function purgeChats(db: D1Like, nowMs: number): Promise<number> {
     ]);
   }
   return results.length;
+}
+
+// --- yönetici ekranı (mentorluk) ---------------------------------------------------
+// Yönetici = DOSYAM_ADMIN_CONTACTS listesindeki GHL kişisine bağlı öğrenci kaydı.
+// Her okuma audit_log'a yazılır (KVKK: yönetici erişimi günlüğe düşer).
+
+export function isAdminContact(list: string | undefined, contactId: string): boolean {
+  if (!list || !contactId) return false;
+  return list
+    .split(",")
+    .map((x) => x.trim())
+    .filter(Boolean)
+    .includes(contactId);
+}
+
+export async function audit(db: D1Like, actor: string, action: string, studentId: string | null, detail: string | null, nowMs: number) {
+  await db
+    .prepare(`INSERT INTO audit_log (id, actor, action, student_id, detail, created_at) VALUES (?, ?, ?, ?, ?, ?)`)
+    .bind(uuid(), actor, action, studentId, detail, iso(nowMs))
+    .run();
+}
+
+export interface AdminStudentRow {
+  id: string;
+  ghl_contact_id: string;
+  first_name: string | null;
+  package: Student["package"];
+  temel_baslangic: string;
+  tam_bitis: string | null;
+  mode: Student["mode"];
+  onayli: number;
+  son_onay: string | null;
+  son_hareket: string | null;
+  son_kazanim: string | null;
+  son_kazanim_hafta: string | null;
+  son_kazanim_dakika: number | null;
+}
+
+export async function adminStudents(db: D1Like, nowMs: number): Promise<AdminStudentRow[]> {
+  const { results } = await db
+    .prepare(
+      `SELECT s.id, s.ghl_contact_id, s.first_name, s.package, s.temel_baslangic, s.tam_bitis, s.mode,
+         (SELECT COUNT(DISTINCT section_id) FROM submissions WHERE student_id = s.id AND status = 'onayli') AS onayli,
+         (SELECT MAX(approved_at) FROM submissions WHERE student_id = s.id) AS son_onay,
+         (SELECT MAX(t) FROM (
+            SELECT MAX(last_seen) AS t FROM sessions WHERE student_id = s.id
+            UNION ALL SELECT MAX(updated_at) FROM submissions WHERE student_id = s.id
+            UNION ALL SELECT MAX(updated_at) FROM kazanim_weeks WHERE student_id = s.id
+            UNION ALL SELECT MAX(updated_at) FROM buyume_weeks WHERE student_id = s.id)) AS son_hareket,
+         k.metin AS son_kazanim, k.week_start AS son_kazanim_hafta, k.dakika AS son_kazanim_dakika
+       FROM students s
+       LEFT JOIN kazanim_weeks k ON k.student_id = s.id
+         AND k.week_start = (SELECT MAX(week_start) FROM kazanim_weeks WHERE student_id = s.id)
+       ORDER BY s.created_at DESC LIMIT 1000`,
+    )
+    .all<AdminStudentRow>();
+  return results.map((r) => ({ ...r, mode: effectiveMode(r as unknown as Student, nowMs) }));
+}
+
+export async function adminStudentDetail(db: D1Like, studentId: string, nowMs: number) {
+  const scope = await StudentScope.open(db, studentId);
+  if (!scope) return null;
+  const [sections, weeks, kazanim, notes, usage] = await Promise.all([
+    scope.listSections(),
+    scope.listWeeks(),
+    scope.listKazanim(12),
+    db
+      .prepare(`SELECT id, author_id, body, created_at FROM mentor_notes WHERE student_id = ? ORDER BY created_at DESC LIMIT 50`)
+      .bind(studentId)
+      .all<{ id: string; author_id: string; body: string; created_at: string }>(),
+    db
+      .prepare(`SELECT day, messages, cost_micro FROM usage_daily WHERE student_id = ? ORDER BY day DESC LIMIT 14`)
+      .bind(studentId)
+      .all<{ day: string; messages: number; cost_micro: number }>(),
+  ]);
+  return {
+    student: { ...scope.student, mode: effectiveMode(scope.student, nowMs) },
+    sections: sections.map((x) => ({ section_id: x.section_id, version: x.version, status: x.status, updated_at: x.updated_at, approved_at: x.approved_at })),
+    weeks,
+    kazanim,
+    notes: notes.results,
+    usage: usage.results,
+  };
+}
+
+export async function addMentorNote(db: D1Like, studentId: string, authorId: string, body: string, nowMs: number): Promise<string> {
+  const id = uuid();
+  await db
+    .prepare(`INSERT INTO mentor_notes (id, student_id, author_id, body, created_at) VALUES (?, ?, ?, ?, ?)`)
+    .bind(id, studentId, authorId, body, iso(nowMs))
+    .run();
+  return id;
+}
+
+// Yönetici listeleri: öğrenci adıyla birlikte son kayıtlar.
+export async function adminFeed(db: D1Like, kind: "kazanim" | "notlar" | "onaylar" | "buyume" | "asistan" | "kayit") {
+  const q: Record<typeof kind, string> = {
+    kazanim: `SELECT k.student_id, s.first_name, k.week_start, k.metin, k.dakika, k.updated_at
+              FROM kazanim_weeks k JOIN students s ON s.id = k.student_id ORDER BY k.week_start DESC, k.updated_at DESC LIMIT 200`,
+    notlar: `SELECT n.id, n.student_id, s.first_name, n.body, n.created_at
+             FROM mentor_notes n JOIN students s ON s.id = n.student_id ORDER BY n.created_at DESC LIMIT 200`,
+    onaylar: `SELECT x.student_id, s.first_name, x.section_id, x.version, x.approved_at
+              FROM submissions x JOIN students s ON s.id = x.student_id
+              WHERE x.status = 'onayli' ORDER BY x.approved_at DESC LIMIT 200`,
+    buyume: `SELECT b.student_id, s.first_name, b.week_start, b.data_json, b.note, b.updated_at
+             FROM buyume_weeks b JOIN students s ON s.id = b.student_id ORDER BY b.week_start DESC LIMIT 200`,
+    asistan: `SELECT u.student_id, s.first_name, u.day, u.messages, u.cost_micro
+              FROM usage_daily u JOIN students s ON s.id = u.student_id ORDER BY u.day DESC, u.cost_micro DESC LIMIT 200`,
+    kayit: `SELECT a.actor, a.action, a.student_id, s.first_name, a.detail, a.created_at
+            FROM audit_log a LEFT JOIN students s ON s.id = a.student_id ORDER BY a.created_at DESC LIMIT 300`,
+  };
+  const { results } = await db.prepare(q[kind]).all<Record<string, unknown>>();
+  if (kind === "buyume") return results.map((r) => ({ ...r, data: JSON.parse(String(r.data_json)), data_json: undefined }));
+  return results;
 }

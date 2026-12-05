@@ -284,3 +284,60 @@ test("asistan saklama: Temel'de 30 gün sessiz sohbet silinir; Tam'da Tam bitiş
   const afterTam = Date.parse("2027-02-22T00:00:00Z") + 31 * 86_400_000; // Tam bitişi (≈ 21 Şubat) + 31 gün
   assert.equal(await purgeChats(e.DB, afterTam), 1);
 });
+
+const DAYMS = 86_400_000;
+
+test("haftalık kazanım: yaz, güncelle, yalnız sahibi görür; pazartesi değilse ve geçersiz dakika reddedilir", async () => {
+  const e = env();
+  const a = await student(e, "c-a");
+  const b = await student(e, "c-b");
+  assert.equal((await call(e, "PUT", "/v1/me/kazanim/2026-11-02", { student: a, body: { metin: "Teklif mesajı 10 dk", dakika: 95 } })).status, 200);
+  assert.equal((await call(e, "PUT", "/v1/me/kazanim/2026-11-02", { student: a, body: { metin: "Teklif mesajı 10 dk", dakika: 120 } })).status, 200);
+  const list = await call(e, "GET", "/v1/me/kazanim", { student: a });
+  assert.equal(list.body.kazanim.length, 1);
+  assert.equal(list.body.kazanim[0].dakika, 120);
+  assert.deepEqual((await call(e, "GET", "/v1/me/kazanim", { student: b })).body.kazanim, []);
+  assert.equal((await call(e, "PUT", "/v1/me/kazanim/2026-11-03", { student: a, body: { metin: "x", dakika: 1 } })).body.error, "gecersiz_hafta");
+  assert.equal((await call(e, "PUT", "/v1/me/kazanim/2026-11-02", { student: a, body: { metin: "x", dakika: -5 } })).body.error, "gecersiz_kazanim");
+  assert.equal((await call(e, "PUT", "/v1/me/kazanim/2026-11-02", { student: a, body: { metin: "", dakika: 5 } })).body.error, "gecersiz_kazanim");
+});
+
+test("kazanım erişimi: Temel ölçüm penceresinde yazılır, sonra salt okunur; Free ilk 30 gün yazılır", async () => {
+  const e = env();
+  const start = "2026-11-01T00:00:00Z";
+  const t = await student(e, "c-t", "temel", start);
+  const f = await student(e, "c-f", "free", start);
+  const at = (d: number) => Date.parse(start) + d * DAYMS;
+  const put = (s: string, now: number) => call(e, "PUT", "/v1/me/kazanim/2026-11-02", { student: s, now, body: { metin: "kazanım", dakika: 10 } });
+  assert.equal((await put(t, at(40))).status, 200); // ölçüm penceresi (28–58)
+  assert.equal((await put(t, at(59))).body.error, "salt_okunur");
+  assert.equal((await put(f, at(10))).status, 200);
+  assert.equal((await put(f, at(31))).body.error, "salt_okunur");
+});
+
+test("yönetici: liste yalnız yöneticiye açık, her okuma ve not audit_log'a düşer; not öğrenciye görünmez", async () => {
+  const e = { ...env(), DOSYAM_ADMIN_CONTACTS: "c-admin, c-yok" };
+  const adm = await student(e, "c-admin");
+  const s1 = await student(e, "c-ogr");
+  await call(e, "PUT", "/v1/me/kazanim/2026-11-02", { student: s1, body: { metin: "Randevu teyidi", dakika: 60 } });
+  assert.equal((await call(e, "GET", "/v1/me/admin", { student: s1 })).body.admin, false);
+  assert.equal((await call(e, "GET", "/v1/me/admin", { student: adm })).body.admin, true);
+  assert.equal((await call(e, "GET", "/v1/me/admin/students", { student: s1 })).status, 403);
+  assert.equal((await call(e, "GET", `/v1/me/admin/students/${adm}`, { student: s1 })).status, 403);
+  const list = await call(e, "GET", "/v1/me/admin/students", { student: adm });
+  assert.equal(list.status, 200);
+  const row = list.body.students.find((x: { id: string }) => x.id === s1);
+  assert.equal(row.son_kazanim, "Randevu teyidi");
+  assert.equal(row.son_kazanim_dakika, 60);
+  assert.equal((await call(e, "POST", `/v1/me/admin/students/${s1}/notes`, { student: adm, body: { body: "R.4'te desteğe ihtiyacı var" } })).status, 200);
+  const det = await call(e, "GET", `/v1/me/admin/students/${s1}`, { student: adm });
+  assert.equal(det.body.notes[0].body, "R.4'te desteğe ihtiyacı var");
+  assert.equal(det.body.kazanim[0].metin, "Randevu teyidi");
+  // öğrencinin kendi uçlarında not yok
+  assert.equal(JSON.stringify((await call(e, "GET", "/v1/me", { student: s1 })).body).includes("desteğe"), false);
+  const log = await call(e, "GET", "/v1/me/admin/feed/kayit", { student: adm });
+  const actions = log.body.rows.map((r: { action: string }) => r.action);
+  for (const a of ["liste", "not_ekle", "ogrenci_goruntule"]) assert.ok(actions.includes(a), a);
+  assert.equal((await call(e, "GET", "/v1/me/admin/feed/bilinmeyen", { student: adm })).status, 404);
+  assert.equal((await call(e, "GET", "/v1/me/admin/feed/kazanim", { student: adm })).body.rows[0].first_name, null);
+});

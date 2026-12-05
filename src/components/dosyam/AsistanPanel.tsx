@@ -122,10 +122,10 @@ export default function AsistanPanel({
   if (!acik) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-white lg:sticky lg:inset-auto lg:top-24 lg:z-auto lg:h-[calc(100vh-7rem)] lg:rounded-2xl lg:border lg:border-gray-200 lg:shadow-sm">
-      <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
-        <p className="font-semibold text-[#232323]">Growtify Asistanı</p>
-        <div className="flex items-center gap-3 text-xs text-gray-500">
+    <div className="fixed inset-0 z-50 flex flex-col bg-white dark:bg-slate-900 lg:sticky lg:inset-auto lg:top-24 lg:z-auto lg:h-[calc(100vh-7rem)] lg:rounded-2xl lg:border lg:border-gray-200 lg:shadow-sm">
+      <div className="flex items-center justify-between border-b border-gray-100 dark:border-slate-800 px-4 py-3">
+        <p className="font-semibold text-[#232323] dark:text-slate-100">Growtify Asistanı</p>
+        <div className="flex items-center gap-3 text-xs text-gray-500 dark:text-slate-400">
           {kalan !== null && <span>Bugün {kalan} mesaj hakkın var</span>}
           <button onClick={onKapat} aria-label="Asistanı kapat" className="rounded-lg px-2 py-1 text-lg leading-none hover:bg-gray-100">
             ×
@@ -133,13 +133,13 @@ export default function AsistanPanel({
         </div>
       </div>
 
-      {!d && !hata && <p className="p-4 text-sm text-gray-500">Yükleniyor…</p>}
+      {!d && !hata && <p className="p-4 text-sm text-gray-500 dark:text-slate-400">Yükleniyor…</p>}
 
-      {d?.onkosul && <p className="m-4 rounded-xl bg-blue-50 p-3 text-sm text-blue-800">{d.onkosul}</p>}
+      {d?.onkosul && <p className="m-4 rounded-xl bg-blue-50 dark:bg-blue-500/10 p-3 text-sm text-blue-800 dark:text-blue-300">{d.onkosul}</p>}
 
       {d && !d.onkosul && !sohbetId && (
         <div className="space-y-3 p-4">
-          {d.yontem && <p className="text-sm text-gray-600">{d.yontem}</p>}
+          {d.yontem && <p className="text-sm text-gray-600 dark:text-slate-400">{d.yontem}</p>}
           <button
             onClick={yeniSohbet}
             disabled={bekle || d.salt_okunur || d.kota.kapali}
@@ -148,7 +148,7 @@ export default function AsistanPanel({
           >
             Sohbeti başlat
           </button>
-          {d.kota.kapali && <p className="text-sm text-amber-700">Asistan şu an geçici olarak kapalı; formu kendin doldurabilirsin.</p>}
+          {d.kota.kapali && <p className="text-sm text-amber-700 dark:text-amber-300">Asistan şu an geçici olarak kapalı; formu kendin doldurabilirsin.</p>}
         </div>
       )}
 
@@ -166,10 +166,10 @@ export default function AsistanPanel({
                 </p>
               </div>
             ))}
-            {bekle && <p className="text-xs text-gray-400">Asistan yazıyor…</p>}
+            {bekle && <p className="text-xs text-gray-400 dark:text-slate-500">Asistan yazıyor…</p>}
             <div ref={alt} />
           </div>
-          <form onSubmit={gonder} className="flex gap-2 border-t border-gray-100 p-3">
+          <form onSubmit={gonder} className="flex gap-2 border-t border-gray-100 dark:border-slate-800 p-3">
             <textarea
               value={yazi}
               onChange={(e) => setYazi(e.target.value)}
@@ -179,31 +179,31 @@ export default function AsistanPanel({
               rows={2}
               maxLength={4000}
               placeholder="Cevabını yaz… (kişi adı, telefon, sağlık bilgisi yazma)"
-              className="flex-1 resize-none rounded-xl border border-gray-300 px-3 py-2 text-base focus:border-[#5d47f0] focus:outline-none"
+              className="flex-1 resize-none rounded-xl border border-gray-300 dark:border-slate-700 px-3 py-2 text-base focus:border-[#5d47f0] focus:outline-none"
             />
             <button disabled={bekle || !yazi.trim()} className="self-end rounded-xl px-4 py-2 font-semibold text-white disabled:opacity-60" style={{ background: PRIMARY }}>
               Gönder
             </button>
           </form>
-          <div className="flex flex-wrap gap-3 border-t border-gray-100 px-4 py-3 text-sm">
-            <button onClick={taslak} disabled={bekle} className="rounded-xl border border-[#5d47f0] px-3 py-1.5 font-semibold text-[#5d47f0] disabled:opacity-60">
+          <div className="flex flex-wrap gap-3 border-t border-gray-100 dark:border-slate-800 px-4 py-3 text-sm">
+            <button onClick={taslak} disabled={bekle} className="rounded-xl border border-[#5d47f0] px-3 py-1.5 font-semibold text-[#5d47f0] dark:text-[#9886fe] disabled:opacity-60">
               Taslağı forma aktar
             </button>
-            <button onClick={yeniSohbet} disabled={bekle} className="text-gray-500 underline">
+            <button onClick={yeniSohbet} disabled={bekle} className="text-gray-500 dark:text-slate-400 underline">
               Yeni sohbet
             </button>
-            <button onClick={sil} disabled={bekle} className="text-gray-500 underline">
+            <button onClick={sil} disabled={bekle} className="text-gray-500 dark:text-slate-400 underline">
               Bu sohbeti sil
             </button>
           </div>
         </>
       )}
 
-      {hata && <p className="m-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-800">{hata}</p>}
+      {hata && <p className="m-4 rounded-xl bg-amber-50 dark:bg-amber-500/10 p-3 text-sm text-amber-800 dark:text-amber-300">{hata}</p>}
 
       {d && (d.yontemi_gor.length > 0 || d.kopyala) && (
-        <details className="border-t border-gray-100 px-4 py-3 text-sm text-gray-600">
-          <summary className="cursor-pointer font-medium text-[#232323]">Bu yöntemi kendi yapay zekânda kullan</summary>
+        <details className="border-t border-gray-100 dark:border-slate-800 px-4 py-3 text-sm text-gray-600 dark:text-slate-400">
+          <summary className="cursor-pointer font-medium text-[#232323] dark:text-slate-100">Bu yöntemi kendi yapay zekânda kullan</summary>
           <ul className="mt-2 list-disc space-y-1 pl-5">
             {d.yontemi_gor.map((s, i) => (
               <li key={i}>{s}</li>
@@ -211,8 +211,8 @@ export default function AsistanPanel({
           </ul>
           {d.kopyala && (
             <div className="mt-3">
-              <p className="mb-1 text-xs text-gray-500">Kendi yapay zekâna kopyala:</p>
-              <pre className="whitespace-pre-wrap rounded-xl bg-gray-50 p-3 text-xs">{d.kopyala}</pre>
+              <p className="mb-1 text-xs text-gray-500 dark:text-slate-400">Kendi yapay zekâna kopyala:</p>
+              <pre className="whitespace-pre-wrap rounded-xl bg-gray-50 dark:bg-slate-800/60 p-3 text-xs">{d.kopyala}</pre>
               <button onClick={() => navigator.clipboard.writeText(d.kopyala ?? "")} className="mt-1 text-xs underline">
                 Kopyala
               </button>

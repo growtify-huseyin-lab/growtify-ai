@@ -1,5 +1,8 @@
 "use client";
 
+import { usePathname } from "next/navigation";
+import { isPanelPath } from "@/lib/dosyam/panel-path";
+
 // Site-wide community invite (rendered before the footer on every page). Bilingual
 // TR/EN via useLocale. Click is a GA4 conversion (join_group). EN points to the
 // EN community group; TR to the TR group.
@@ -13,6 +16,7 @@ export function CommunityCTA({
   variant?: "section" | "compact";
   source?: string;
 }) {
+  const pathname = usePathname();
   const locale = useLocale();
   const en = locale === "en";
   const url = en ? EN_COMMUNITY_URL : COMMUNITY_URL;
@@ -50,6 +54,8 @@ export function CommunityCTA({
     );
   }
 
+  // Kişisel panel (/dosyam) kendi üst çubuğu ve menüsüyle tam ekran açılır; site çerçevesi gizlenir.
+  if (isPanelPath(pathname)) return null;
   return (
     <section className="py-16 bg-white dark:bg-dark-bg transition-colors">
       <div className="mx-auto max-w-4xl px-5">

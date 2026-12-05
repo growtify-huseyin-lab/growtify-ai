@@ -1,6 +1,7 @@
 // Çalışma Dosyam oturumu: çerezde rastgele değer, Worker'da yalnız hash'i (ADR K4).
 import crypto from "node:crypto";
 import { cookies } from "next/headers";
+import { cache } from "react";
 import { dosyamApi, type DosyamStudent } from "./api";
 
 export const COOKIE = "gai_dosyam";
@@ -28,7 +29,8 @@ export async function startSession(studentId: string): Promise<boolean> {
   return true;
 }
 
-export async function currentStudent(): Promise<DosyamStudent | null> {
+// Aynı istekte (sayfa + panel kabuğu) tek Worker çağrısı.
+export const currentStudent = cache(async (): Promise<DosyamStudent | null> => {
   const token = (await cookies()).get(COOKIE)?.value;
   if (!token || token.length > 100) return null;
   try {
@@ -37,7 +39,7 @@ export async function currentStudent(): Promise<DosyamStudent | null> {
   } catch {
     return null;
   }
-}
+});
 
 export async function endSession(): Promise<void> {
   const store = await cookies();

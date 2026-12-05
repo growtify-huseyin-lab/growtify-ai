@@ -4,7 +4,7 @@
 import type { D1Like } from "./db";
 
 // Sohbetler (chat_*) yedeğe girer: saklama süresi boyunca öğrencinin verisidir; yedek de 35 günde silinir.
-export const BACKUP_TABLES = ["students", "submissions", "buyume_weeks", "ghl_outbox", "audit_log", "chat_sessions", "chat_messages", "usage_daily"] as const;
+export const BACKUP_TABLES = ["students", "submissions", "buyume_weeks", "ghl_outbox", "audit_log", "chat_sessions", "chat_messages", "usage_daily", "kazanim_weeks", "mentor_notes"] as const;
 
 export interface R2Like {
   put(key: string, value: ArrayBuffer | Uint8Array, opts?: { httpMetadata?: { contentType?: string; contentEncoding?: string } }): Promise<unknown>;
