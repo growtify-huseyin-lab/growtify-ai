@@ -19,7 +19,7 @@ Değişen yoksa ve açık bekçi kaydı yoksa: **"Bugün yeni metin yok"** — i
 | Gömülü uygulamalar (wf, page, calapp, crmset, email, ebuild, form, isv, conv, aff, vibe) | `node scripts/crm-i18n/frame-diff.mjs out.en.json <id…>` — giriş gerekmez | ~2 dk |
 | Üyelikler (memb) | `node scripts/crm-i18n/memb-catalog.mjs out.en.json` → crm-en.flat ile fark | ~1 dk |
 | Öğrenci paneli | `scripts/panel-i18n/README.md` → dump → diff | ~2 dk |
-| Kabuk (ana CRM) | CEO'nun Chrome'unda admin.growtify.app sekmesi açıkken katalog taraması (uygulama başına 1 sayfa, ~40 dk; ilerleme kayıtlı) — yöntem: hafıza `project_tr_translation_versions` 2026-10-26 notu | ~40 dk |
+| Kabuk (ana CRM) | CEO'nun Chrome'unda admin.growtify.app açıkken **İngilizce modda** 3 sekmede `tour/raw-sweep.js` + `raw-receive.py` → `raw-process.py` (yeni + İngilizcesi değişen) | ~10 dk |
 
 ## 3. Çevir → doğrula → yayınla
 

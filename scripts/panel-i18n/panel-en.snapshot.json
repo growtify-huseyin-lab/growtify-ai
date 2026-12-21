@@ -150,6 +150,7 @@
    "authenticatingMessage": "Please wait while we verify your link…",
    "expiredHeading": "Link expired or invalid",
    "expiredMessage": "This login link has expired or is no longer valid. Please request a new one and try again.",
+   "loginLinkInvalidMessage": "This login link is no longer valid. Enter your email to get a secure code and sign in.",
    "bannedHeading": "Account Banned",
    "bannedMessage": "Your account has been banned. Please contact support for assistance.",
    "backToLogin": "Back to sign in",
@@ -776,7 +777,9 @@
    "newsletter": "Newsletter",
    "newPostFollowers": "New post from followed user",
    "newFollower": "Get notified when someone follows you.",
-   "sharedFileReceived": "Get notified when an admin shares a file with you"
+   "sharedFileReceived": "Get notified when an admin shares a file with you",
+   "unreadChats": "Unread Chats",
+   "unreadChatsDescription": "Get an email reminder when chat messages are waiting unread."
   },
   "social_media": {
    "title": "Social Media",
@@ -1250,7 +1253,8 @@
    "goKollab": "GoKollab"
   },
   "feature": {
-   "generic": "community notification"
+   "generic": "community notification",
+   "clientPortalUnreadChatMessages": "unread chat message"
   },
   "scope": {
    "prefix": "For",
@@ -1275,6 +1279,20 @@
    "description": "Please try again in a moment.",
    "action": "Try again"
   }
+ },
+ "productOnboarding": {
+  "featureEducation": {
+   "panelTitle": "What's new",
+   "counter": "{current} of {total}",
+   "emptySubtitle": "No new updates",
+   "emptyTitle": "All caught up",
+   "emptyDescription": "You've seen everything new. We'll let you know when there's more to explore.",
+   "dismissCard": "Dismiss",
+   "previous": "Previous",
+   "next": "Next",
+   "goToPage": "Go to update {page}"
+  },
+  "close": "Close"
  },
  "listing": {
   "card": {
@@ -2621,14 +2639,16 @@
    "totalEarnings": {
     "title": "Total earnings",
     "description": "Revenue from all sources",
-    "emptyHint": "You haven't earned anything yet"
+    "emptyHint": "You haven't earned anything yet",
+    "fromAds": "{amount} from GoKollab ads"
    },
    "totalMembers": {
     "title": "Total members",
     "description": "Everyone in your community",
     "newMembers": "+{count} new members",
     "newMembersSuffix": "new members",
-    "emptyHint": "Invite your first members to track growth here."
+    "emptyHint": "Invite your first members to track growth here.",
+    "newMembersWithAds": "+{count} new members · {fromAds} from ads"
    },
    "inactiveMembers": {
     "title": "Inactive members",
@@ -2656,7 +2676,7 @@
   },
   "traffic": {
    "title": "Traffic",
-   "description": "People who visited your community",
+   "description": "People who visited your community.",
    "pageViews": "Page views",
    "uniqueVisitors": "Unique visitors",
    "infoTooltip": "Number of unique visitors during the selected period",
@@ -2671,6 +2691,8 @@
     "youtube": "YouTube",
     "facebook": "Facebook",
     "linkedin": "LinkedIn",
+    "gokollab_ads": "GoKollab ads",
+    "discovery": "Discovery",
     "other": "Other sources"
    },
    "directInfo": "People who opened your link directly — typed/pasted URL, email click, or shortener/redirect.",
@@ -2729,6 +2751,7 @@
   },
   "states": {
    "loading": "Loading analytics…",
+   "unavailable": "—",
    "error": "Unable to load analytics. Please try again.",
    "retry": "Retry",
    "exportError": "Unable to export. Please try again."
@@ -2738,6 +2761,61 @@
    "error": "Unable to refresh analytics. Please try again.",
    "rateLimited": "Please wait a minute before refreshing again",
    "success": "Analytics data refreshed"
+  },
+  "gokollabAds": {
+   "title": "GoKollab ads",
+   "description": "People who came from GoKollab's Meta ads. GoKollab covers the ad cost, and you pay 0% during the pilot period.",
+   "newBadge": "New",
+   "boostOn": "Boost: On",
+   "error": "Unable to load GoKollab ads analytics. Please try again.",
+   "tiles": {
+    "adVisits": "Ad visits",
+    "adVisitsHint": "People who clicked an ad",
+    "joinedFromAds": "Joined from ads",
+    "joinedHint": "{rate}% of ad visits",
+    "joinedHintMissing": "Join rate unavailable",
+    "paidFromAds": "Paid members from ads",
+    "paidHint": "{rate}% of ad joins",
+    "revenueFromAds": "Revenue from ads",
+    "revenueHint": "You keep 100%"
+   },
+   "funnelTitle": "From ad click to paid member",
+   "funnel": {
+    "adVisits": "Ad visits",
+    "joined": "Joined",
+    "paid": "Paid",
+    "joinedDetail": "{count} ({rate}%)",
+    "paidDetail": "{count} ({rate}% of joins)",
+    "wasRate": "was {rate}%"
+   },
+   "commissionPaid": "Commission paid",
+   "commissionPaidValue": "{amount} (0%)",
+   "skoolComparison": "On Skool's 30% you'd have paid:",
+   "manageSettings": "Manage ad settings",
+   "descriptionPrefix": "People who came from GoKollab's Meta ads. GoKollab covers the ad cost, and you pay ",
+   "commissionHighlight": "0%",
+   "descriptionSuffix": " during the pilot period."
+  },
+  "membersBySource": {
+   "title": "Members by source",
+   "newBadge": "New",
+   "description": "Where your new members joined from in this period. Credit goes to the last source before joining.",
+   "tableAria": "Members by attribution source",
+   "seeAdsMembers": "See members who joined from ads",
+   "columns": {
+    "source": "Source",
+    "visits": "Visits",
+    "joined": "Joined",
+    "joinRate": "Join rate",
+    "paid": "Paid",
+    "revenue": "Revenue"
+   },
+   "sources": {
+    "gokollab_ads": "GoKollab ads",
+    "discovery": "Discovery",
+    "direct": "Direct"
+   },
+   "error": "Unable to load members by source. Please try again."
   }
  },
  "badges": {
@@ -3310,8 +3388,39 @@
    "channel": "Channel",
    "sendReminder": "Send email reminder 1 day before",
    "hideAttendees": "Hide attendees from group members",
+   "shareRecordingAsPost": "Share event recording as post",
+   "selectRecordingChannels": "Select channels",
+   "recordingPost": {
+    "subtitle": "When the event ends, the recording is published to your community as a post.",
+    "channels": "Channels",
+    "channelsHelp": "The recording post is published to each selected channel.",
+    "preview": "Post preview",
+    "edit": "Edit",
+    "done": "Done",
+    "autoPostsWhenReady": "Auto-posts when the recording is ready",
+    "eventRecording": "Event recording",
+    "titleLabel": "Post title",
+    "descriptionLabel": "Post description",
+    "showMore": "Show more",
+    "showLess": "Show less",
+    "postingTo": "Posting to",
+    "selectAtLeastOneChannel": "Select at least one channel",
+    "channelsRemoved": "{count} channel was removed because it was deleted or you no longer have access. | {count} channels were removed because they were deleted or you no longer have access.",
+    "cancel": "Cancel",
+    "saveChanges": "Save changes",
+    "editHint": "Title and description are prefilled from the event. Click {edit} to customize them for the post - the event itself won't change.",
+    "editAnytimeHint": "You can edit the post anytime before the event ends.",
+    "validation": {
+     "tooManyChannels": "You can select up to {max} channels",
+     "titleTooLong": "Post title cannot exceed {max} characters",
+     "descriptionTooLong": "Post description cannot exceed {max} characters"
+    }
+   },
    "location": "Location",
+   "hostedOn": "Hosted on",
    "link": "Link",
+   "meetingLink": "Meeting link",
+   "copyMeetingLink": "Copy meeting link",
    "linkPlaceholder": "Link / Address",
    "generatingLink": "Generating link...",
    "defaultLiveRoomTitle": "Community Live Event",
@@ -3349,7 +3458,8 @@
    "eventCover": "Event cover",
    "dropImageHere": "Drop image here",
    "clickOrDragToUpload": "Click or drag to upload",
-   "recommendedDimensions": "Recommended dimensions of 1280×720"
+   "recommendedDimensions": "Recommended dimensions of 1280×720",
+   "recommendedSize": "1280×720 recommended"
   },
   "recurring": {
    "doesNotRepeat": "Doesn't repeat",
@@ -3432,6 +3542,7 @@
    "calendarAddFail": "Unable to add event to calendar",
    "linkCopied": "Event link copied to clipboard",
    "locationCopied": "Location copied to clipboard",
+   "meetingLinkCopied": "Meeting link copied to clipboard",
    "emailCopied": "Email copied to clipboard",
    "copyFailed": "Failed to copy to clipboard",
    "registeredSuccess": "Successfully registered for the event",
@@ -3442,7 +3553,9 @@
    "eventRegistration": "Event Registration",
    "exportSuccess": "Attendees exported successfully",
    "exportFailed": "Failed to export attendees",
-   "liveRoomGenerateFailed": "Could not generate live room link. Falling back to custom location."
+   "liveRoomGenerateFailed": "Could not generate live room link. Falling back to custom location.",
+   "createFailed": "Failed to create event",
+   "updateFailed": "Failed to update event"
   },
   "youAreGoing": "🎉 You're Going!",
   "youHaveRegisteredForTheEvent": "You have registered for the event. We will send you reminder a day before the event",
@@ -3807,10 +3920,6 @@
     "linkDescriptionTooLong": "Link description must be less than 100 characters",
     "linkUrlRequired": "Link URL is required",
     "linkUrlInvalid": "Please enter a valid URL",
-    "rewardTitleRequired": "Reward title is required",
-    "rewardTitleTooLong": "Reward title must be less than 100 characters",
-    "rewardDescriptionRequired": "Reward description is required",
-    "rewardDescriptionTooLong": "Reward description must be less than 500 characters",
     "questionTextRequired": "Question text is required",
     "skoolUrl": "Please enter a valid Skool URL",
     "skoolEmail": "Email is required",
@@ -3888,19 +3997,14 @@
    "level1ThresholdLocked": "Threshold fixed at 0",
    "levelNamePlaceholder": "Level name",
    "editLevelAria": "Edit Level {id}",
-   "addReward": "Add Reward",
-   "editReward": "Edit Reward",
-   "deleteReward": "Delete reward",
-   "deleteRewardConfirmTitle": "Delete this reward?",
-   "deleteRewardConfirmDescription": "Are you sure you want to remove \"{title}\"? Save settings to apply this change.",
-   "rewardTitle": "Reward Title",
+   "rewardTitle": "Reward title",
    "rewardTitlePlaceholder": "Enter reward title",
    "rewardDescription": "Description",
    "rewardDescriptionPlaceholder": "Enter reward description",
    "rewardTitleFeedback": "Make it clear and exciting for members",
    "rewardDescriptionFeedback": "Explain what members get and how to claim it",
-   "discovery": "Discovery",
-   "discoveryDescription": "Control how your group appears in search and discovery",
+   "discovery": "Discovery & Growth",
+   "discoveryDescription": "Help new people find your community, and let GoKollab bring in members for you.",
    "slugRequired": "Marketplace slug is required when discovery is enabled",
    "slugReserved": "This slug is reserved and cannot be used",
    "category": "Category",
@@ -3991,6 +4095,144 @@
    "gamificationCourseCompletionOverrideValidation": {
     "courseCompletionOverrideOutOfRange": "Override points must be between {min} and {max}",
     "courseCompletionOverrideNotInteger": "Override points must be a whole number"
+   },
+   "discoveryGrowth": {
+    "checklistAria": "Discovery checklist",
+    "checklistCompleteTitle": "Your listing is complete",
+    "checklistIncompleteTitle": "Complete these steps to show in Discovery",
+    "stepsProgress": "{done} of {total} done",
+    "fixStep": "Fix",
+    "steps": {
+     "coverImage": "Add a cover image",
+     "description": "Add a description",
+     "aboutPage": "Fill in your About page",
+     "firstPost": "Write your first post",
+     "minMembers": "Get 3 friends to join"
+    },
+    "boostAria": "GoKollab ads growth",
+    "boostTitle": "Growth boost",
+    "boostEligible": "Eligible for GoKollab ads",
+    "boostNotEligible": "Not eligible yet",
+    "boostDescription": "GoKollab promotes your community with search and Meta ads. We run the ads and pay for them. You also keep everything members pay - {commission} on anyone who joins through the ads.",
+    "viewAnalytics": "View analytics",
+    "editAbout": "Edit About page",
+    "toggleLockedHint": "Complete all {total} steps below to turn this on.",
+    "adReasons": {
+     "NOT_LISTED": "Turn on Show on Discovery",
+     "NO_COVER": "Set a cover image",
+     "NO_DESCRIPTION": "Add a group description (at least 50 characters)",
+     "NO_ABOUT": "Complete your About page (at least 50 words)",
+     "NO_FIRST_POST": "Publish your first post as the creator",
+     "FEW_MEMBERS": "Get 3 friends to join",
+     "NOT_PAID": "Set a paid membership",
+     "PRICE_UNDER_10": "Set a price of at least $10 per month",
+     "PRIVATE": "Make the community public",
+     "BLOCKED": "Ads are paused by GoKollab"
+    },
+    "showingInDiscovery": "Showing in Discovery",
+    "notShowingInDiscovery": "Not showing in Discovery",
+    "explainerAria": "Where people will see you",
+    "explainerTitle": "Discovery",
+    "explainerDescription": "Get discovered by people searching GoKollab. The GoKollab network helps you get members through discovery search, suggestions and Meta ads.",
+    "explainerSearchPlaceholder": "Search for anything",
+    "explainerSearchTitle": "1. Discovery search",
+    "explainerSuggestedTitle": "2. Suggested communities",
+    "explainerAdsCta": "Join community",
+    "explainerAdsTitle": "3. Off-site ads (Meta ads)",
+    "listingDetailsTitle": "Listing details",
+    "toggleDescription": "Appear in public search results, suggestions and the directory.",
+    "boostNewBadge": "New",
+    "boostAnalyticsHint": "See the visits, members and revenue from your ads.",
+    "boostAboutHint": "Ads are made from your About page. A strong About page gets better results —",
+    "boostCookiesNotice": "Ads use cookies to find the right members, so we’ve updated our {privacyPolicy} and {cookiePolicy}.",
+    "privacyPolicyLink": "Privacy Policy",
+    "cookiePolicyLink": "Cookie Policy",
+    "explainerSearchMockTitle": "Discover communities",
+    "explainerSearchMockOr": "or",
+    "explainerSearchMockCreate": "create your own",
+    "explainerSuggestedMockTitle": "Suggested communities",
+    "explainerSuggestedMockOne": "Founders Growth Lab",
+    "explainerSuggestedMockTwo": "The Marketing Blueprint",
+    "explainerSuggestedMockThree": "No-Code Builders Circle",
+    "explainerAdsBrand": "GoKollab",
+    "explainerAdsSponsored": "Sponsored",
+    "liveOnDiscovery": "Live on Discovery",
+    "notListed": "Not listed",
+    "toggleLockedRemaining": "Finish {count} more steps below to turn this on.",
+    "stepsProgressShort": "{done} of {total} done",
+    "stepsDone": {
+     "coverImage": "Cover image added",
+     "description": "Description added",
+     "aboutPage": "About page filled in",
+     "firstPost": "First post published",
+     "minMembers": "3 friends joined"
+    },
+    "communityLinkLabel": "Community URL",
+    "communityLinkDescription": "This is your community URL.",
+    "communityLinkPrefix": "https://gokollab.com/",
+    "copyLink": "Copy",
+    "suggestAgain": "Refresh",
+    "categoryDescription": "Suggested automatically by AI from your community's title and description.",
+    "boostAdsRunning": "Ads running",
+    "boostStartHint": "Finish the steps above and turn on Show on Discovery to start your ads.",
+    "categorySupportHint": "If your category or language is wrong, please",
+    "contactSupport": "contact support.",
+    "youreShowingInDiscovery": "You're showing in Discovery",
+    "discoveryAppearHint": "It may take up to an hour for your community to appear in Discovery.",
+    "listingCompleteToggleAria": "Show or hide completed listing steps",
+    "turnOnToGoLive": "Turn on Show on Discovery to go live.",
+    "wherePeopleWillSeeYou": "Where people will see you: GoKollab search · Suggestions · Meta ads",
+    "checklistIncompleteAdsTitle": "Complete these steps to enable Gokollab ads",
+    "descriptionHint": "(at least 50 characters)",
+    "aboutPageHint": "(at least 50 words)",
+    "boostWaitingOnSteps": "{count} step remaining | {count} steps remaining",
+    "boostDescriptionWaiting": "GoKollab promotes your community with search and Meta ads. We run the ads and pay for them. You also keep everything members pay - {commission} on anyone who joins through the ads. Complete all 5 steps mentioned above to start your ads.",
+    "stepsCompleteCount": "{done} of {total} complete",
+    "explainerAdsAvatarInitials": "gk",
+    "explainerSuggestedMockInitials": "NB",
+    "boostCommissionHighlight": "0% commission",
+    "boostAnalyticsHintLocked": "See the visits, members and revenue from your ads once they start.",
+    "boostAnalyticsLockedTooltip": "Available once your ads start",
+    "boostAdsPaused": "Ads paused"
+   },
+   "rewards": {
+    "levelRewardsTitle": "Rewards",
+    "levelRewardsDescription": "Add rewards members unlock when they reach a level.",
+    "loadFailed": "Could not load rewards. Please refresh and try again.",
+    "addReward": "Add a reward",
+    "editReward": "Edit reward",
+    "editRewardAria": "Edit reward {title}",
+    "levelOptionWithName": "Level {level} - {name}",
+    "unlockLevelLabel": "Unlock level",
+    "unlockLevelPlaceholder": "Select a level",
+    "createCourseHint": "Don't see your course?",
+    "createCourseLink": "Create one in Learning",
+    "removeRewardTitle": "Remove reward?",
+    "removeCourseRewardSubtitle": "When you save, this unlocks the course for your whole community.",
+    "removeLevelTag": "Level {level} · {name}",
+    "removeVisibilityFreeTitle": "Visibility will be set to Free",
+    "removeVisibilityDefault": "Default",
+    "removeCourseFreeDescription": "Everyone in your community will be able to open this course. You can re-add a reward later.",
+    "removeChangeVisibility": "Change visibility",
+    "partialSaveFailed": "{failed} of {total} rewards couldn't be saved. Please try again.",
+    "removeAndOpenToAll": "Remove & open to all",
+    "removeRewardConfirm": "Remove",
+    "level1Description": "Starting level — everyone begins here.",
+    "rewardCount": "{count} reward | {count} rewards",
+    "removeReward": "Remove",
+    "noRewardsForLevel": "No rewards yet.",
+    "rewardType": "Reward type",
+    "course": "Course",
+    "selectCourse": "Course",
+    "selectCoursePlaceholder": "Select a course",
+    "noCandidates": "Everything of this type is already added here.",
+    "custom": "Custom",
+    "customTitleDuplicate": "A reward with this name already exists.",
+    "customTitleTooLong": "Reward name must be {max} characters or less",
+    "customLimitReached": "You can have up to {max} custom rewards. Remove one before adding another."
+   },
+   "rewardsValidation": {
+    "customRewardLimit": "A group can have at most {max} custom rewards. Remove one before saving."
    }
   },
   "customCode": {
@@ -4077,7 +4319,7 @@
    "gamificationAndRewards": "Gamification & Rewards",
    "badges": "Badges",
    "links": "Promotional Links",
-   "discovery": "Discovery",
+   "discovery": "Discovery & Growth",
    "newsletter": "Newsletter",
    "communityTabs": "Community Tabs",
    "reportedContent": "Reported Content",
@@ -4455,6 +4697,7 @@
    "notifications": {
     "INVITATION_ALREADY_EXISTS": "An invitation has already been sent to this email",
     "MEMBER_ALREADY_EXISTS": "This user is already a member of the group",
+    "GROUP_DISALLOWS_INVITE": "This group isn't accepting invitations right now",
     "default": "Failed to send invitation. Please try again."
    },
    "linkModal": {
@@ -4466,6 +4709,117 @@
  "groupSettingsFooter": {
   "saveChanges": "Save changes",
   "cancel": "Cancel"
+ },
+ "featureEducation": {
+  "cta": {
+   "openSettings": "Open settings",
+   "goToDiscussion": "Go to discussion"
+  },
+  "cards": {
+   "multiPrice": {
+    "title": "Offer more than one price",
+    "description": "Let members pay monthly, annually, or once for lifetime access.",
+    "bullet1": "Multiple price points per community",
+    "bullet2": "Mix recurring and one-time",
+    "bullet3": "Members pick what fits",
+    "cta": "Set up pricing"
+   },
+   "gamification": {
+    "title": "Make your levels your own",
+    "description": "Rename levels, set point thresholds, and reward the actions you care about.",
+    "bullet1": "Custom level names and art",
+    "bullet2": "Set points per action",
+    "bullet3": "Unlock perks at each tier",
+    "cta": "Customize levels"
+   },
+   "paidChannels": {
+    "title": "Create exclusive channels",
+    "description": "Give smaller groups a place to talk in your community.",
+    "bullet1": "Make a channel private",
+    "bullet2": "Invite only the members you choose",
+    "bullet3": "Set a price when paid channels are enabled",
+    "cta": "Create a channel"
+   },
+   "analytics": {
+    "title": "Check community health",
+    "description": "Track engagement, growth, and revenue in one place.",
+    "bullet1": "Active members and retention",
+    "bullet2": "Top posts and channels",
+    "bullet3": "Revenue trends",
+    "cta": "View analytics"
+   },
+   "voiceNotes": {
+    "title": "Reply with your voice",
+    "description": "Send voice notes in posts, comments, and DMs.",
+    "bullet1": "Record and send in a tap",
+    "bullet2": "Works on web and mobile",
+    "bullet3": "Faster than typing",
+    "cta": "Try voice notes"
+   },
+   "creatorBadges": {
+    "title": "Reward members with badges",
+    "description": "Recognize members with badges they can earn and show off.",
+    "bullet1": "Create custom badges",
+    "bullet2": "Award automatically or by hand",
+    "bullet3": "Show badges on profiles",
+    "cta": "Configure Badges"
+   },
+   "communityTabs": {
+    "title": "Rename and rearrange tabs"
+   },
+   "membershipQuestions": {
+    "title": "Save answers to your CRM",
+    "description": "Collect member details when they join the group.",
+    "bullet1": "Choose what to ask",
+    "bullet2": "Link questions to custom fields",
+    "bullet3": "Update contacts automatically"
+   },
+   "channelSections": {
+    "title": "Group channels by topic",
+    "description": "Help members find the right conversation.",
+    "bullet1": "Name each section",
+    "bullet2": "Move channels between sections",
+    "bullet3": "Expand or collapse sections"
+   },
+   "memberPolls": {
+    "title": "Settle it with a poll",
+    "description": "Vote in polls to share your opinion with the group.",
+    "bullet1": "One tap to vote",
+    "bullet2": "See results when available",
+    "bullet3": "Change your vote before the poll closes"
+   },
+   "voiceMessages": {
+    "title": "Say it with your voice",
+    "description": "Send a voice message in chat and comments instead of typing.",
+    "bullet1": "Tap and hold to record",
+    "bullet2": "In chat and on comments",
+    "bullet3": "Quicker than a long text",
+    "cta": "Dismiss"
+   },
+   "startConversation": {
+    "title": "Start a conversation",
+    "description": "Post something and give others a reason to say hi.",
+    "bullet1": "Share what you are working on",
+    "bullet2": "Ask the group a question",
+    "bullet3": "Post in any channel you can see"
+   },
+   "memberBadges": {
+    "title": "Earn your next badge",
+    "description": "Badges show off what you have done in the community.",
+    "bullet1": "Earn badges as you take part",
+    "bullet2": "Show them on your profile",
+    "bullet3": "See what to do next",
+    "cta": "View your badges"
+   },
+   "updateProfile": {
+    "title": "Freshen up your profile",
+    "description": "A bio, username, and recent photo help others recognize you.",
+    "bullet1": "Add a short bio",
+    "bullet2": "Pick a username",
+    "bullet3": "Use a recent photo",
+    "cta": "Update profile"
+   }
+  }
  },
  "about": {
   "createdBy": "Created by",
@@ -4562,6 +4916,15 @@
   "contentUnavailable": {
    "title": "You are banned from this group",
    "description": "Contact the group admin if you believe this is a mistake."
+  },
+  "channelUnavailable": {
+   "title": "This channel isn't available",
+   "description": "It's private or no longer exists. Ask a channel manager or group admin for access."
+  },
+  "eventUnavailable": {
+   "title": "This event isn't available",
+   "description": "It's private or no longer exists. Ask a channel manager or group admin for access.",
+   "backToEvents": "Back to events"
   },
   "tabs": {
    "home": "Discussion",
@@ -4760,37 +5123,10 @@
   }
  },
  "featureAnnouncements": {
-  "membershipQuestionsCustomFields": {
-   "title": "Membership questions with custom fields",
-   "supportingText": "Connect membership questions to your CRM. When a new member answers your questions, their responses flow straight into the mapped custom fields on their contact record, so no manual updates are needed.",
-   "location": "Settings → Membership Questions"
-  },
-  "channelSections": {
-   "title": "Channel sections",
-   "supportingText": "Organize your community channels into sections. Group related channels together so members always know where to look, and give your space a cleaner, more structured feel.",
-   "location": "Discussion → Channel Creation in the side panel"
-  },
-  "communityPolls": {
-   "title": "Community polls",
-   "supportingText": "Create polls to gather feedback, spark conversations, and help your community make decisions together.",
-   "location": "Discussion → Create post"
-  },
-  "chatVoiceMessages": {
-   "title": "Voice messages in chat",
-   "supportingText": "Record and send voice messages to share updates and keep conversations moving.",
-   "location": "Discussion → Chat message editor"
-  },
   "communityTabsRenameRearrange": {
-   "title": "Rename and rearrange community tabs",
    "supportingText": "Customize your community navigation. Drag tabs to reorder them, and rename each tab to match your community's language.",
    "location": "Settings → Community Tabs"
   }
- },
- "featureModal": {
-  "badge": "New Feature",
-  "noteLabel": "Find it under ",
-  "previous": "Previous feature",
-  "next": "Next feature"
  },
  "leaderboard": {
   "filters": {
@@ -5390,7 +5726,9 @@
     "moreEvents": "+{count} more event | +{count} more events",
     "more": "+{count} more",
     "eventLabel": "Event",
-    "free": "Free"
+    "free": "Free",
+    "unavailableTitle": "This event isn't available",
+    "unavailableDescription": "It's private or no longer exists."
    },
    "link": {
     "videoLabel": "Video"
@@ -7181,9 +7519,12 @@
     "qrModalAppleTitle": "Add to Apple Wallet",
     "qrModalGoogleTitle": "Add to Google Wallet",
     "qrModalSubtitle": "Scan this to add the QR code to your digital wallet.",
-    "qrModalLinkHint": "Can't scan? Copy or open the link below.",
+    "qrModalLinkHint": "Can't scan? Copy or open the link below. The link works once.",
     "qrModalOpenLink": "Open wallet link",
-    "qrModalErrorTitle": "Something went wrong"
+    "qrModalErrorTitle": "Something went wrong",
+    "qrModalExpiredTitle": "This link has expired",
+    "qrModalUnavailableTitle": "This wallet isn't available for your account",
+    "qrModalNewLink": "Get a new link"
    },
    "referral": {
     "title": "Get referral bonus",
@@ -7264,6 +7605,8 @@
    "walletLabel": "Or add points to",
    "appleWalletBadgeAlt": "Add to Apple Wallet",
    "googleWalletBadgeAlt": "Add to Google Wallet",
+   "walletLinkOnce": "Each wallet link works once. If your card didn't open, add it from the client portal.",
+   "walletLinkUnavailable": "This wallet link is no longer valid. Go to the client portal to add your card.",
    "back": "Back",
    "verifyEmail": "Verify your email",
    "verifyEmailSubtitle": "We sent a code to {email}",

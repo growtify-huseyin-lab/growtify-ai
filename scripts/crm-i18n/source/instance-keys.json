@@ -148,7 +148,12 @@
   "restoreContacts",
   "templateLibraryApp",
   "wordpressApp",
-  "calendarComponentsApp"
+  "calendarComponentsApp",
+  "conversationsV2App",
+  "customObjectsApp",
+  "ghlEmailBuilderCommon",
+  "storeCatalogApp",
+  "adPublishingApp"
  ],
  "conv-a": [
   "yes",
@@ -2135,7 +2140,12 @@
   "hostedNumbers",
   "rcsMessaging",
   "tableHostedNumbers",
-  "voiceIntelligenceSettings"
+  "voiceIntelligenceSettings",
+  "enableCallRecordingModal",
+  "numberPoolsEmptyState",
+  "paneAgencyGeoPermission",
+  "brandedCalling",
+  "backendMessages"
  ],
  "calsched": [
   "addons",
@@ -5536,7 +5546,15 @@
   "agency_unlimited_plan",
   "appointment_status_not_found",
   "ticket_conditions",
-  "tickets"
+  "tickets",
+  "aiModelPicker",
+  "custom_object_field_not_found",
+  "selected_user_field_invalid",
+  "selected_user_field_not_found",
+  "selected_user_field_not_supported",
+  "selected_user_field_not_user",
+  "wait_reply",
+  "workflow_config_field_not_found"
  ],
  "email": [
   "ABTesting",
@@ -5615,7 +5633,8 @@
   "quiz",
   "survey",
   "textEditor",
-  "integrate"
+  "integrate",
+  "builderValidation"
  ],
  "page": [
   "actionBar",
@@ -5758,6 +5777,7 @@
   "viewsAbout",
   "viewsOffers",
   "viewsThemes",
-  "viewsThemesV2"
+  "viewsThemesV2",
+  "a11y"
  ]
 }
