@@ -1292,7 +1292,25 @@
    "next": "Next",
    "goToPage": "Go to update {page}"
   },
-  "close": "Close"
+  "close": "Close",
+  "progressPill": {
+   "title": "Getting started",
+   "label": "{completed} of {total} tasks complete",
+   "complete": "You're all set!"
+  },
+  "popover": {
+   "title": "Creator checklist",
+   "close": "Close"
+  },
+  "dismiss": {
+   "markComplete": "Mark as complete",
+   "markCompleteDescription": "Dismiss the checklist. It will not reappear again.",
+   "saveError": "Couldn't save. Try again."
+  },
+  "step": {
+   "completed": "Completed"
+  },
+  "allComplete": "Your community setup is complete"
  },
  "listing": {
   "card": {
@@ -2445,7 +2463,8 @@
    "moreConditions": "{count} more condition | {count} more conditions",
    "conditionCategoryMustUnlock": "Category \"{title}\" must be unlocked first",
    "conditionSubCategoryMustUnlock": "Sub-category \"{title}\" must be unlocked first",
-   "conditionLessonMustComplete": "Lesson \"{title}\" must be completed first"
+   "conditionLessonMustComplete": "Lesson \"{title}\" must be completed first",
+   "sequentialLockTooltip": "Complete \"{title}\" to unlock"
   },
   "funnelContent": {
    "loadError": "Unable to load the page",
@@ -4147,6 +4166,7 @@
     "boostCookiesNotice": "Ads use cookies to find the right members, so we’ve updated our {privacyPolicy} and {cookiePolicy}.",
     "privacyPolicyLink": "Privacy Policy",
     "cookiePolicyLink": "Cookie Policy",
+    "boostLearnMore": "Learn more",
     "explainerSearchMockTitle": "Discover communities",
     "explainerSearchMockOr": "or",
     "explainerSearchMockCreate": "create your own",
@@ -4412,6 +4432,58 @@
      "deleteDisabledHelper": "Plans with active members can't be deleted",
      "deleteLastActiveHelper": "Deactivate this plan or add another before deleting the last active plan",
      "unmarkMostPopular": "Remove most popular"
+    },
+    "planMembers": {
+     "openAria": "View the {count} members on the {name} plan | View the {count} member on the {name} plan | View the {count} members on the {name} plan",
+     "headerCount": "{count} members | {count} member | {count} members",
+     "unavailable": "—",
+     "searchPlaceholder": "Search by name or email...",
+     "loadingAria": "Loading members",
+     "columns": {
+      "member": "Member",
+      "memberSince": "Member since",
+      "billingCycle": "Billing cycle",
+      "amountDue": "Amount",
+      "nextPayment": "Next payment",
+      "status": "Status"
+     },
+     "status": {
+      "active": "Active",
+      "past_due": "Past due",
+      "unpaid": "Unpaid",
+      "canceled": "Canceled",
+      "incomplete": "Incomplete",
+      "incomplete_expired": "Incomplete expired",
+      "paused": "Paused",
+      "scheduled": "Scheduled",
+      "pending": "Pending",
+      "trial": "Trial",
+      "cancelling": "Canceling",
+      "unknown": "Unknown"
+     },
+     "cycle": {
+      "weekly": "Weekly",
+      "monthly": "Monthly",
+      "annual": "Annual",
+      "oneTime": "One-time",
+      "free": "Free"
+     },
+     "trialEnds": "Trial ends {date}",
+     "emptySearch": "No members match your search.",
+     "emptyMembers": "Member payments for this plan will show here once they are connected.",
+     "loadFailed": "Could not load members for this plan.",
+     "loadMoreFailed": "Could not load more members.",
+     "retry": "Retry",
+     "noVisibleMembers": "No members on this plan.",
+     "emailCopied": "Email copied",
+     "copyEmailAria": "Copy email",
+     "copyFailed": "Could not copy the email",
+     "actionsAria": "Actions for {name}",
+     "viewProfile": "View profile",
+     "sendMessage": "Send message",
+     "messageFailed": "Could not start a conversation",
+     "profileUnavailable": "Could not open this profile",
+     "unnamedMember": "Unnamed member"
     },
     "empty": {
      "title": "No pricing plans yet",
@@ -4819,6 +4891,91 @@
     "bullet3": "Use a recent photo",
     "cta": "Update profile"
    }
+  }
+ },
+ "creatorChecklist": {
+  "stepsProgress": "{completed} of {total} steps",
+  "required": "Required",
+  "subtitle": "Finish the essentials to launch your community.",
+  "welcome": {
+   "title": "Set up your community",
+   "description": "Brand your community, publish your first post, and invite your first members.",
+   "action": "Get started"
+  },
+  "sections": {
+   "setup": "Set up your community",
+   "invite": "Invite and grow members",
+   "engage": "Engage and retain members",
+   "monetize": "Monetize your community"
+  },
+  "steps": {
+   "brandCommunity": {
+    "title": "Add your branding",
+    "description": "Add your logo, cover image, and colors so your community feels like your own.",
+    "action": "Open branding"
+   },
+   "createChannel": {
+    "title": "Create your core channels",
+    "description": "Spin up a few starter channels so members know where to post and what to discuss.",
+    "action": "Create channels"
+   },
+   "membershipQuestions": {
+    "title": "Add membership questions",
+    "description": "Ask a few questions when people request to join, so you know who is coming in.",
+    "action": "Add questions"
+   },
+   "inviteMembers": {
+    "title": "Invite your first members",
+    "description": "Share an invite link or add members by email to start your community.",
+    "action": "Invite members"
+   },
+   "welcomeMessage": {
+    "title": "Set up welcome message",
+    "description": "Automatically greet every new member with a personalized message.",
+    "action": "Open welcome setup"
+   },
+   "memberOnboarding": {
+    "title": "Set up onboarding steps",
+    "description": "Guide new members through key actions to help them get started.",
+    "action": "Open welcome setup"
+   },
+   "publishFirstPost": {
+    "title": "Publish your first post",
+    "description": "Share a welcome post to greet members and set the tone.",
+    "action": "Go to discussion"
+   },
+   "configureGamification": {
+    "title": "Turn on gamification",
+    "description": "Rename levels, add custom points and configure rewards.",
+    "action": "Set up gamification"
+   },
+   "hostLive": {
+    "title": "Host your first live event",
+    "description": "Go live to build connection and give members a reason to show up.",
+    "action": "Go to discussion"
+   },
+   "paymentProvider": {
+    "title": "Connect a payment provider",
+    "description": "Link a payment account so you can start charging for access.",
+    "hintPrefix": "To connect a payment provider, go to",
+    "hintLink": "Payments > Integrations",
+    "hintMenu": "Profile menu > Manage Payments"
+   },
+   "pricingPlans": {
+    "title": "Create pricing plans",
+    "description": "Set up membership tiers to offer paid access to your community.",
+    "action": "Create a plan"
+   },
+   "exclusiveChannels": {
+    "title": "Create exclusive channels",
+    "description": "Lock premium channels behind paid plans to reward paying members.",
+    "action": "Manage paid plans"
+   }
+  },
+  "optionalProgress": "Required setup complete · {remaining} optional remaining",
+  "desktopRequired": {
+   "title": "Open this step on a desktop",
+   "description": "Community settings are not available on phones and tablets."
   }
  },
  "about": {

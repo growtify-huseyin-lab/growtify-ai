@@ -153,7 +153,13 @@
   "customObjectsApp",
   "ghlEmailBuilderCommon",
   "storeCatalogApp",
-  "adPublishingApp"
+  "adPublishingApp",
+  "goKollabApp",
+  "bulkActionsApp",
+  "calendarRentalsApp",
+  "estimatesApp",
+  "contactsHighriseApp",
+  "calendarServicesApp"
  ],
  "conv-a": [
   "yes",
@@ -2145,7 +2151,8 @@
   "numberPoolsEmptyState",
   "paneAgencyGeoPermission",
   "brandedCalling",
-  "backendMessages"
+  "backendMessages",
+  "tollFreeQuickSetup"
  ],
  "calsched": [
   "addons",

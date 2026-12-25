@@ -21,10 +21,10 @@ bu dosyanın o anki özetidir.
 
 | Bileşen | Nerede | Güncel sürüm | Durum |
 |---|---|---|---|
-| Öğrenci paneli | panel.growtify.ai (GHL Client Portal) | **2.6.0** | Yayında |
+| Öğrenci paneli | panel.growtify.ai (GHL Client Portal) | **2.7.0** | Yayında |
 | Ödeme sayfası | odeme.growtify.app (GHL ödeme linki) | **1.2.0** | Yayında (2026-11-02, Worker 9c3284d1) |
 | Program satın alma sayfası | panel.growtify.ai/courses/offers/* | **1.1.0** | Yayında |
-| CRM | Growtify.app CRM (admin.growtify.app) | **1.28.0** | Yayında — varsayılan Türkçe (Harrington Housing ve Rentser İngilizce) |
+| CRM | Growtify.app CRM (admin.growtify.app) | **1.29.0** | Yayında — varsayılan Türkçe (Harrington Housing ve Rentser İngilizce) |
 | CRM iframe ekranları: takvim ayarları, İşletme Profili, E-posta Hizmetleri, Otomasyon, E-postalar, Satış Ortaklığı, Sohbet Sağlayıcıları | crm-takvim / crm-ayarlar / crm-eposta / crm-otomasyon / crm-epostalar / crm-ortaklik / crm-sohbet .growtify.app (workers/crm-frames) | **1.4.3** | Yayında |
 | Yapay Zeka Stüdyosu | crm-studyo.growtify.app (leadgen-vibe-ai-builder) | **1.6.0** | Yayında |
 | Form / Anket / Test oluşturucu | crm-formlar.growtify.app (leadgen-apps-form-survey-builder) | **1.6.3** | Yayında |
@@ -36,6 +36,13 @@ bu dosyanın o anki özetidir.
 ## Değişiklik kaydı
 
 ### CRM (Growtify.app CRM)
+- **1.29.0** — 2026-12-25 — GHL güncellemesi (2026-12-21…25, bekçi #280). Gömülü ekranlar 91 metin (e-posta oluşturucu 42:
+  marka bazlı sistem e-postaları; iş akışı 27: paralel kollar, tarihten önce/sonra; sayfa oluşturucu 8, stüdyo 8, e-posta
+  hizmetleri 4, üyelik 2). Ana ekran (178 sayfa): 11.281 yeni + 200 değişen anahtar; 6.568 benzersiz metin yeni çevrildi:
+  Yapay Zekaya Sor'un yeni arayüzü (rutinler, kasa, bellek, onaylar, ajans yönetimi), Sosyal Dinleme modülü, Performans Yapay
+  Zekası ajan değerlendirmeleri, Süper Ajan paylaşımı, numara taşıma, çok hatlı arama. Laboratuvar 34 metin; Yapay Zekaya Sor'un alt sayfaları (bağlayıcılar, kanallar,
+  beceriler, şablonlar) GHL kodunda sabit İngilizce → sayfa sözlüğü `/ask-ai` 231 kayıt + 2 sayı kalıbı. Doğrulama 0 hata.
+  Tek kelimelik eşleşmelerde bağlam hatası ayıklandı (ör. "Mine" → "Benimkiler", "Open" düğmesi → "Aç").
 - **1.28.0** — 2026-12-21 — GHL güncellemesi (2026-12-05…21, bekçi #275). Gömülü ekranlar 568 metin (iş akışı 345: yeni
   düzenleyici, MCP ile Claude/ChatGPT'den iş akışı kurma; e-posta hizmetleri 151: Mailgun anahtarı yenileme; e-posta
   oluşturucu 45, stüdyo 15, form 7, üyelik 4, ayarlar 1). Ana ekran tam tarama (160 sayfa): 4.115 yeni + 252 değişen anahtar;
@@ -501,6 +508,8 @@ bu dosyanın o anki özetidir.
   hatırlanır). CEO'nun CRM sekmesinde dosya yükleme yöntemiyle doğrulandı; yayında değil.
 
 ### Öğrenci paneli (panel.growtify.ai)
+- **2.7.0** — 2026-12-25 — GHL güncellemesi (bekçi #279): 107 yeni metin — topluluk kurulum listesi, abonelik planı üyeleri,
+  sıralı kilit ipucu. Katalog 5.881/5.881 Türkçe.
 - **2.6.0** — 2026-12-21 — GHL güncellemesi: 309 yeni + 6 değişen metin (grup ayarlarında **Keşfet ve Büyüme** + GoKollab
   reklamları, ödüller, özellik tanıtım kartları, topluluk analizleri, etkinlik kaydı paylaşımı, sadakat cüzdanı
   bağlantısı). Panel bekçisi #276.
