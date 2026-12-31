@@ -4527,26 +4527,91 @@
     "etiket": "Operasyonel borcum",
     "tur": "liste",
     "zorunlu": true
-   },
-   {
-    "anahtar": "kacak_adim",
-    "soru": "Sence müşteri en çok hangi adımda kaçıyor?",
-    "aciklama": "İlk mesaj, randevu, görüşme ya da karar seç.",
-    "etiket": "Kaçağın olduğunu düşündüğün adım",
-    "tur": "secim",
-    "secenekler": [
-     "ilk mesaj",
-     "randevu",
-     "görüşme",
-     "karar"
-    ],
-    "zorunlu": true
    }
   ],
   "tek_olcut": null,
   "bagimli": [
    "G2"
   ],
+  "ghl": null,
+  "sohbet_kipi": "yok",
+  "_dosya": "FREE_BB_G.yaml"
+ },
+ {
+  "anahtar": "G6B",
+  "baslik": "Susan müşterilerim",
+  "ders": "G.6b",
+  "script": "scriptler/g/G.6b-musterini-nerede-kaybediyorsun.md",
+  "modul": "Gap Raporum",
+  "tekrar": "tek_sefer",
+  "alanlar": [
+   {
+    "anahtar": "susan_bes_kisi",
+    "soru": "Sana yazıp sonra susan son beş kişi nerede sustu?",
+    "aciklama": "İsim yazma; satırlar yeter. Beş kişi bulamıyorsan bulduğun kadarını doldur.",
+    "etiket": "Susan son beş kişi",
+    "tur": "tablo",
+    "satirlar": [
+     "1. kişi",
+     "2. kişi",
+     "3. kişi",
+     "4. kişi",
+     "5. kişi"
+    ],
+    "sutunlar": [
+     {
+      "anahtar": "nerede_sustu",
+      "soru": "Nerede sustu?",
+      "aciklama": "Emin değilsen en yakın olanı seç.",
+      "etiket": "Nerede sustu",
+      "tur": "secim",
+      "secenekler": [
+       "ben geç döndüm",
+       "ne sunduğumu anlamadı",
+       "fiyattan sonra sustu",
+       "bir kez geldi, bir daha gelmedi"
+      ]
+     }
+    ],
+    "zorunlu": false
+   },
+   {
+    "anahtar": "ilk_acik",
+    "soru": "En çok hangi yer tekrar ediyor?",
+    "aciklama": "İlk açığın burası. Sana yazan zaten çok azsa son seçeneği seç.",
+    "etiket": "İlk açığım",
+    "tur": "secim",
+    "secenekler": [
+     "ben geç döndüm",
+     "ne sunduğumu anlamadı",
+     "fiyattan sonra sustu",
+     "bir kez geldi, bir daha gelmedi",
+     "bana yazan çok az"
+    ],
+    "zorunlu": true
+   },
+   {
+    "anahtar": "eksik_mesaj",
+    "soru": "O yerde eksik olan mesajın ne?",
+    "aciklama": "Yapay zekâya hazırlat, kendi sesine göre düzelt, sonra buraya yapıştır. İsim ve özel bilgi yazma. Sana yazan çok azsa boş bırak.",
+    "ornek": "Merhaba, geçen gün fiyatı sormuştun. Aklında soru kaldıysa cevaplayayım. En çok neyi merak ediyorsun?",
+    "etiket": "Eksik mesajım",
+    "olcu": "en fazla dört cümle",
+    "tur": "uzun_metin",
+    "zorunlu": false
+   },
+   {
+    "anahtar": "takip_kurali",
+    "soru": "Bundan sonra kime, ne zaman bir kez daha yazacaksın?",
+    "aciklama": "Tek bir kural yaz.",
+    "ornek": "Fiyat sorup susan herkese iki gün sonra bir kez daha yazıyorum.",
+    "etiket": "Takip kuralım",
+    "tur": "kisa_metin",
+    "zorunlu": true
+   }
+  ],
+  "tek_olcut": null,
+  "bagimli": [],
   "ghl": null,
   "sohbet_kipi": "yok",
   "_dosya": "FREE_BB_G.yaml"
@@ -4561,16 +4626,17 @@
   "alanlar": [
    {
     "anahtar": "gap_raporu",
-    "aciklama": "Profilin, sektör resmin, Fırsat Haritan, Bedel kartın ve İlk 30 Günün kendiliğinden derlenir; sen yazmazsın.",
+    "aciklama": "Profilin, sektör resmin, Fırsat Haritan, Bedel kartın, susan müşterilerin ve İlk 30 Günün kendiliğinden derlenir; sen yazmazsın.",
     "etiket": "Gap Raporum",
-    "olcu": "5 parça (profil · sektör resmi · Fırsat Haritası · Bedel kartı · İlk 30 Günüm)",
+    "olcu": "6 parça (profil · sektör resmi · Fırsat Haritası · Bedel kartı · susan müşterilerim · İlk 30 Günüm)",
     "tur": "referans",
     "kaynak_alanlar": [
      "G2",
      "G3",
      "G4",
      "G5",
-     "G6"
+     "G6",
+     "G6B"
     ],
     "not": "derlenir; öğrenci yazmaz; İlk 30 Günüm bu sayfanın kendi alanları"
    },

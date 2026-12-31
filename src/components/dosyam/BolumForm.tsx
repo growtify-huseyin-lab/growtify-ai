@@ -97,7 +97,7 @@ function Field({ f, value, onChange, disabled, max }: { f: FieldDef; value: Val;
                 <div key={c.anahtar}>
                   <dt className="font-medium text-[#232323] dark:text-slate-200">
                     {c.etiket}
-                    {c.soru ? ` · ${c.soru}` : ""}
+                    {c.soru && c.soru.replace(/\?$/, "") !== c.etiket ? ` · ${c.soru}` : ""}
                   </dt>
                   <dd className="text-gray-600 dark:text-slate-400">{c.aciklama}</dd>
                 </div>
