@@ -85,10 +85,25 @@ function Field({ f, value, onChange, disabled, max }: { f: FieldDef; value: Val;
     }
     case "tablo": {
       const cols = f.sutunlar ?? [];
-      const n = Math.min(f.satirlar?.length ?? f.adet ?? 5, 60);
+      const n = Math.min(f.satirlar?.length ?? f.adet ?? f.adet_max ?? 5, 60);
       const cur = Array.isArray(value) ? (value as Data[]) : [];
+      // Sütun yardımı satırlarda tekrar etmesin diye tablonun üstünde bir kez gösterilir.
+      const yardim = cols.filter((c) => c.aciklama);
       return (
         <div className="space-y-3">
+          {yardim.length > 0 && (
+            <dl className="mt-2 space-y-2 rounded-xl border border-gray-200 bg-white p-3 text-sm dark:border-slate-700 dark:bg-slate-900">
+              {yardim.map((c) => (
+                <div key={c.anahtar}>
+                  <dt className="font-medium text-[#232323] dark:text-slate-200">
+                    {c.etiket}
+                    {c.soru ? ` · ${c.soru}` : ""}
+                  </dt>
+                  <dd className="text-gray-600 dark:text-slate-400">{c.aciklama}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
           {Array.from({ length: n }, (_, i) => (
             <div key={i} className="rounded-xl border border-gray-200 dark:border-slate-700 p-3">
               <p className="mb-2 text-xs font-semibold text-gray-500 dark:text-slate-400">{f.satirlar?.[i] ?? `${i + 1}. satır`}</p>

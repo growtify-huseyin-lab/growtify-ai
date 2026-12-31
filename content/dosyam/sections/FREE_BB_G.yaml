@@ -230,17 +230,17 @@
     - anahtar: aday_isler
       etiket: "Aday dijital işler (5–10)"
       soru: "Dijital olarak devredebileceğin hangi işler var?"
-      aciklama: "Beş ile on iş yaz; her birinin haftalık saatini, sıfır ile altı arasında uygunluk puanını ve korunup korunmadığını doldur."
+      aciklama: "Ekranda yaptığın ve hâlâ elle yürüttüğün beş ile on işi yaz: mesajlar, randevular, faturalar, içerikler, raporlar. \"Zorundayım\" dediğin işleri de ekle."
       tur: tablo
       adet_min: 5
       adet_max: 10
       sutunlar:
         - {anahtar: is, soru: "Bu iş ne?", aciklama: "Dijital ortamda yaptığın bir işi kısaca yaz.", ornek: "Haftalık plan yazmak", etiket: "İş", tur: kisa_metin}
         - {anahtar: haftalik_saat, soru: "Bu iş haftada kaç saatini alıyor?", aciklama: "Yaklaşık saat yaz.", etiket: "Haftalık saat", tur: sayi}
-        - {anahtar: uygunluk, soru: "Bu iş yapay zekâya ne kadar uygun?", aciklama: "Dersteki ölçütlere göre sıfır ile altı arasında puan ver.", etiket: "Uygunluk puanı (0–6)", tur: sayi, aralik: [0, 6]}
-        - {anahtar: korunuyor_mu, soru: "Bu işi korunacak işler listene aldın mı?", aciklama: "Asla devretmeyeceğin bir işse evet seç.", etiket: "Korunuyor mu?", tur: secim, secenekler: ["evet", "hayır"]}
+        - {anahtar: uygunluk, soru: "Bu iş yapay zekâya ne kadar uygun?", aciklama: "Her evet bir puan: Tekrar ediyor mu? Çok bilgi içeriyor mu? Elle yapması zahmetli mi? Sık mı yapılıyor? Hataya açık mı? İyi yapıldığını kontrol edebiliyor musun?", etiket: "Uygunluk puanı (0–6)", tur: sayi, aralik: [0, 6]}
+        - {anahtar: korunuyor_mu, soru: "Bu iş sende mi kalacak?", aciklama: "Klinik karar, hukuki yorum, insanla kurduğun bağ ya da sevdiğin bir işse evet seç; puanı yüksek olsa bile.", etiket: "Korunuyor mu?", tur: secim, secenekler: ["evet", "hayır"]}
       zorunlu: true
-    - {anahtar: baslangic_noktasi, soru: "Bu işlerden hangisiyle başlıyorsun?", aciklama: "Listeden tek bir iş seç.", ornek: "Haftalık plan yazmak", etiket: "Seçilmiş 1 başlangıç noktası", tur: kisa_metin, zorunlu: true}
+    - {anahtar: baslangic_noktasi, soru: "Bu işlerden hangisiyle başlıyorsun?", aciklama: "Korunmayanlar arasında en çok saatini alan ve puanı en yüksek olan tek işi seç; kararsızsan sana daha çok \"zorundayım\" dedirteni al.", ornek: "Haftalık plan yazmak", etiket: "Seçilmiş 1 başlangıç noktası", tur: kisa_metin, zorunlu: true}
     - {anahtar: neden_bu, soru: "Neden bu işle başlıyorsun?", aciklama: "Tek cümle yaz.", ornek: "Her hafta tekrar ediyor ve en çok zamanımı o alıyor.", etiket: "Neden bu", olcu: "tek cümle", tur: kisa_metin, zorunlu: true}
     - {anahtar: g1_tahminle_kiyas, soru: "G aşamasının başında tahmin ettiğin işle bugün seçtiğin iş arasında ne fark var?", aciklama: "İlk tahmininle bugünkü seçimini bir satırda karşılaştır.", ornek: "Mesajların yorduğunu sanıyordum, asıl zamanı plan yazmak alıyormuş.", etiket: "G.1'deki tahminle karşılaştırma", olcu: "bir satır", tur: kisa_metin, zorunlu: true, kaynak_alanlar: [G1.yoran_is, G1.tahmini_saat]}
   tek_olcut: null

@@ -4400,7 +4400,7 @@
     "anahtar": "aday_isler",
     "etiket": "Aday dijital işler (5–10)",
     "soru": "Dijital olarak devredebileceğin hangi işler var?",
-    "aciklama": "Beş ile on iş yaz; her birinin haftalık saatini, sıfır ile altı arasında uygunluk puanını ve korunup korunmadığını doldur.",
+    "aciklama": "Ekranda yaptığın ve hâlâ elle yürüttüğün beş ile on işi yaz: mesajlar, randevular, faturalar, içerikler, raporlar. \"Zorundayım\" dediğin işleri de ekle.",
     "tur": "tablo",
     "adet_min": 5,
     "adet_max": 10,
@@ -4423,7 +4423,7 @@
      {
       "anahtar": "uygunluk",
       "soru": "Bu iş yapay zekâya ne kadar uygun?",
-      "aciklama": "Dersteki ölçütlere göre sıfır ile altı arasında puan ver.",
+      "aciklama": "Her evet bir puan: Tekrar ediyor mu? Çok bilgi içeriyor mu? Elle yapması zahmetli mi? Sık mı yapılıyor? Hataya açık mı? İyi yapıldığını kontrol edebiliyor musun?",
       "etiket": "Uygunluk puanı (0–6)",
       "tur": "sayi",
       "aralik": [
@@ -4433,8 +4433,8 @@
      },
      {
       "anahtar": "korunuyor_mu",
-      "soru": "Bu işi korunacak işler listene aldın mı?",
-      "aciklama": "Asla devretmeyeceğin bir işse evet seç.",
+      "soru": "Bu iş sende mi kalacak?",
+      "aciklama": "Klinik karar, hukuki yorum, insanla kurduğun bağ ya da sevdiğin bir işse evet seç; puanı yüksek olsa bile.",
       "etiket": "Korunuyor mu?",
       "tur": "secim",
       "secenekler": [
@@ -4448,7 +4448,7 @@
    {
     "anahtar": "baslangic_noktasi",
     "soru": "Bu işlerden hangisiyle başlıyorsun?",
-    "aciklama": "Listeden tek bir iş seç.",
+    "aciklama": "Korunmayanlar arasında en çok saatini alan ve puanı en yüksek olan tek işi seç; kararsızsan sana daha çok \"zorundayım\" dedirteni al.",
     "ornek": "Haftalık plan yazmak",
     "etiket": "Seçilmiş 1 başlangıç noktası",
     "tur": "kisa_metin",
