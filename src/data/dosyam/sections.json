@@ -44,7 +44,7 @@
     "aciklama": "İşini hangi sırayla ele aldığını ve neyi asla atlamadığını kısaca anlat; bir ad vermek zorunda değilsin.",
     "ornek": "Yasak listesiyle değil, kişinin kendi sofrasından başlarım; ilk ay hiçbir şeyi yasaklamam.",
     "etiket": "Nasıl (seni farklı kılan yol)",
-    "olcu": "1–2 cümle (O.2'de derinleşir)",
+    "olcu": "1–2 cümle",
     "tur": "kisa_metin",
     "zorunlu": true
    },
@@ -911,7 +911,7 @@
     "aciklama": "G aşamasındaki fırsat haritanda bir numaraya koyduğun işi yaz.",
     "ornek": "Her danışana haftalık beslenme planını sıfırdan yazmak.",
     "etiket": "1 numaralı süreç",
-    "olcu": "G › fırsat haritası (\"en çok zamanımı yiyen iş\")",
+    "olcu": "Fırsat Haritandan: başlangıç için seçtiğin iş",
     "tur": "kisa_metin",
     "zorunlu": true,
     "kaynak_alanlar": [
@@ -922,7 +922,7 @@
     "anahtar": "cekirdek_ve_ses",
     "aciklama": "Kimlik Çekirdeğin ve ses notun buraya Rota Dosyandan gelir; yeniden yazmana gerek yok.",
     "etiket": "Kimlik çekirdeğim + ses notum",
-    "olcu": "R.2",
+    "olcu": "Kimlik Çekirdeğinden ve ses notundan",
     "tur": "referans",
     "kaynak_alanlar": [
      "R2"
@@ -936,7 +936,7 @@
     "aciklama": "Teklif Kartı'ndaki sözünü tek cümleye indir.",
     "ornek": "Kendi sofranda, yasaksız ve adım adım kalıcı bir düzen kuruyoruz.",
     "etiket": "Teklifim (tek cümle)",
-    "olcu": "R.3",
+    "olcu": "Teklif kartından",
     "tur": "kisa_metin",
     "kaynak_alanlar": [
      "R3.soz"
@@ -949,7 +949,7 @@
     "aciklama": "Örnek olarak kullanacağın en iyi işlerinin klasörünü, dosyasını ya da mesaj geçmişini yaz; isim ve kişisel bilgi yazma.",
     "ornek": "Bilgisayarda 'iyi planlar' klasörü",
     "etiket": "En iyi 3–5 işim nerede duruyor",
-    "olcu": "(klasör, dosya, mesaj geçmişi) — O.2'de lazım olacak",
+    "olcu": "klasör, dosya ya da mesaj geçmişi; beyin dosyanı hazırlarken lazım olacak",
     "tur": "kisa_metin",
     "zorunlu": true,
     "not": "kimliksiz"
@@ -957,9 +957,9 @@
   ],
   "tek_olcut": {
    "soru": "O aşaması boyunca kaç parça çalışır hale geldi?",
-   "aciklama": "O.1'den O.4'e kadar her dersin sonunda çalışan bir parça olur; kaç tanesinin bittiğini say.",
+   "aciklama": "Bu modülde her dersin sonunda çalışan bir parça olur; kaç tanesinin bittiğini say.",
    "etiket": "Tek ölçütüm",
-   "olcu": "O boyunca kaç parça \"çalışır\" hale geldi (O.1–O.4 teslimleri)",
+   "olcu": "bu modül boyunca çalışır hale gelen parça sayısı",
    "tur": "sayi",
    "sonradan_doldurulur": true,
    "not": "araç O1–O4 onaylarından otomatik sayabilir"
@@ -993,10 +993,10 @@
    {
     "anahtar": "surec",
     "soru": "Yapay zekâya taşıyacağın tek süreç hangisi?",
-    "aciklama": "Fırsat haritandaki en çok zaman yiyen ya da tekrar eden ve zanaat gerektirmeyen bir işi yaz; birden fazla süreç seçme.",
+    "aciklama": "Fırsat Haritandaki en çok saatini alan ya da tekrar eden ve zanaat gerektirmeyen bir işi yaz; birden fazla süreç seçme.",
     "ornek": "Danışan görüşmesinden sonra haftalık planı yazmak.",
     "etiket": "Taşıyacağım tek süreç",
-    "olcu": "fırsat haritasındaki \"en çok zamanımı yiyen iş\" ya da \"tekrar eden ve zanaat gerektirmeyen\" iş",
+    "olcu": "tek bir süreç",
     "tur": "kisa_metin",
     "zorunlu": true
    },
@@ -1030,16 +1030,16 @@
     "anahtar": "haftalik_toplam",
     "aciklama": "Bir seferlik süre ile haftalık tekrar sayısının çarpımı; kendiliğinden hesaplanır.",
     "etiket": "Haftalık toplam (dakika)",
-    "olcu": "O.4'teki \"eskiden X → şimdi Y\" ölçümünün başlangıç değeri",
+    "olcu": "ileride \"eskiden ne kadardı, şimdi ne kadar?\" diye karşılaştıracağın başlangıç rakamı",
     "tur": "sayi",
     "hesaplanan": "dakika_sefer * haftada_kac"
    }
   ],
   "tek_olcut": {
    "soru": "Bu süreç sana haftada toplam kaç dakikaya mal oluyor?",
-   "aciklama": "Bir seferlik süreyle haftalık tekrar sayısının çarpımı; O.4'te yeniden ölçeceksin.",
+   "aciklama": "Bir seferlik süreyle haftalık tekrar sayısının çarpımı; modülün sonunda yeniden ölçeceksin.",
    "etiket": "Tek ölçütüm",
-   "olcu": "Bu sürecin haftalık süresi (O.4'te tekrar ölçülür)",
+   "olcu": "haftada kaç dakika",
    "tur": "sayi",
    "sonradan_doldurulur": false,
    "not": "haftalik_toplam ile aynı değer; O.4'te yeniden ölçülür"
@@ -1233,9 +1233,9 @@
   "alanlar": [
    {
     "anahtar": "surec",
-    "aciklama": "O.1'de seçtiğin süreç buraya gelir.",
+    "aciklama": "Önceki derste seçtiğin süreç buraya gelir.",
     "etiket": "Süreç",
-    "olcu": "(O.1'de seçtiğin)",
+    "olcu": "tek bir süreç",
     "tur": "referans",
     "kaynak_alanlar": [
      "O1.surec"
@@ -1384,7 +1384,7 @@
     "aciklama": "Aynı yolla taşıyabileceğin üç süreç adayını yaz; isteğe bağlı.",
     "ornek": "Ön görüşme özetini çıkarmak · sık sorulan sorulara cevap taslağı · haftalık paylaşım fikirleri",
     "etiket": "Sıradaki 3 aday",
-    "olcu": "Dört kaynaktan (ders altı)",
+    "olcu": "dersin altındaki dört kaynaktan",
     "tur": "liste",
     "adet": 3,
     "zorunlu": false
@@ -1392,9 +1392,9 @@
   ],
   "tek_olcut": {
    "soru": "Üçüncü çalıştırmada kaç düzeltme gerekti ve ne kadar sürdü?",
-   "aciklama": "Üçüncü çalıştırmanın düzeltme sayısını ve süresini O.1'deki başlangıçla kıyasla.",
+   "aciklama": "Üçüncü çalıştırmanın düzeltme sayısını ve süresini seçtiğin sürecin ilk ölçümüyle karşılaştır.",
    "etiket": "Tek ölçütüm",
-   "olcu": "Üçüncü çalıştırmada düzeltme sayısı ve süre (O.1 başlangıç değeriyle kıyas)",
+   "olcu": "düzeltme sayısı ve süre",
    "tur": "kisa_metin",
    "sonradan_doldurulur": true
   },
@@ -1497,7 +1497,7 @@
     "aciklama": "Tek paragrafta, müşteriyle konuşan bir asistanın bu bilgiyle ilk hangi işi yapabileceğini yaz.",
     "ornek": "Görüşmeler arasında danışanların sık sorduğu beslenme sorularına ilk cevabı verirdi; sağlıkla ilgili sorularda beni çağırırdı.",
     "etiket": "İlk asistan adayı",
-    "olcu": "Bu beyin müşteriye dokunsaydı ilk nerede çalışırdı? (tek paragraf; OV.6'ya köprü)",
+    "olcu": "Bu beyin müşteriye dokunsaydı ilk nerede çalışırdı? Tek paragraf.",
     "tur": "uzun_metin",
     "zorunlu": true
    }
@@ -1697,7 +1697,7 @@
     "aciklama": "Ödeme kaleminin adını ve tek seferlik mi, üyelik mi, seans mı olduğunu yaz; fiyatı Fiyat ve Ödeme dersinde koyacağız.",
     "ornek": "Kendi Sofran Programı · tek seferlik paket",
     "etiket": "Ürün",
-    "olcu": "Ödeme kaleminin adı · biçim (tek seferlik / üyelik / seans) · fiyat: R.7'de",
+    "olcu": "Ödeme kaleminin adı · biçim (tek seferlik / üyelik / seans) · fiyatı Fiyat Tablondan al",
     "tur": "kisa_metin",
     "zorunlu": true
    },
@@ -1743,7 +1743,7 @@
    "soru": "Satış sayfanın ilk ekranını gösterdiğin üç kişiden kaçı 'bu kimin için ve ne veriyor' sorusunu doğru cevapladı?",
    "aciklama": "İlk ekranı seni tanımayan üç kişiye göster; doğru cevaplayanların sayısını yaz.",
    "etiket": "Tek ölçüt",
-   "olcu": "Sayfanın ilk ekranını gösterdiğin üç kişiden kaçı \"bu kimin için ve ne veriyor\" sorusunu doğru cevapladı? (R.3 ile aynı ölçüt, bu kez sayfada.)",
+   "olcu": "Sayfanın ilk ekranını gösterdiğin üç kişiden kaçı \"bu kimin için ve ne veriyor\" sorusunu doğru cevapladı?",
    "tur": "sayi",
    "sonradan_doldurulur": true
   },
@@ -2139,7 +2139,7 @@
     "aciklama": "Ödemeyle birlikte nelerin açıldığını kısaca yaz; ayrıntısını Ağırlama dersinde göreceksin.",
     "ornek": "Hoş geldin mesajı · ilk görüşme randevu bağlantısı · topluluk daveti",
     "etiket": "Ödeme sonrası",
-    "olcu": "Ödeme gelince ne açılır (OV.8'de ayrıntı)",
+    "olcu": "Ödeme gelince ne açılır",
     "tur": "kisa_metin",
     "zorunlu": true
    },
@@ -2361,7 +2361,7 @@
     "soru": "Kurulum planının bütün satırları doğru mu?",
     "aciklama": "Önceki satırlarından derlenen özeti oku, gerekirse düzelt ve onayla; Tam Paket'e geçersen ilk görüşmenin gündemi bu olur.",
     "etiket": "Harita özeti",
-    "olcu": "OV.0 + OV.2–OV.9: işimin kurulum planı (Tam'a girişte ilk görüşmenin gündemi)",
+    "olcu": "işinin kurulum planı, tek sayfada",
     "tur": "uzun_metin",
     "zorunlu": false,
     "not": "öğrenci yazmaz; araç OV0–OV9'dan derler, öğrenci onaylar"
@@ -2463,6 +2463,16 @@
      "OV.8",
      "OV.9"
     ],
+    "secenek_adlari": {
+     "OV.2": "Kimsin",
+     "OV.3": "Teklif",
+     "OV.4": "Ekosistem",
+     "OV.5": "Yolculuk",
+     "OV.6": "Erişim ve iletişim",
+     "OV.7": "Fiyat ve ödeme",
+     "OV.8": "Ağırlama",
+     "OV.9": "Ölçüm"
+    },
     "zorunlu": false
    },
    {
@@ -2884,7 +2894,7 @@
     "anahtar": "test_yeniden",
     "aciklama": "Programın başında çözdüğün testi yeniden çözdüğünde sonucun buraya gelir; ilk ölçümle kıyas kapanış dersinde gösterilir.",
     "etiket": "Test yeniden",
-    "olcu": "yeni sonuç · ilk ölçümle kıyas (T.5'te birlikte gösterilir)",
+    "olcu": "yeni sonuç · ilk ölçümle kıyas",
     "tur": "referans",
     "kaynak_alanlar": [
      "G1.yeniden_olcum"
@@ -3009,7 +3019,7 @@
     "aciklama": "Dürüstçe evet ya da hayır de ve nedenini bir cümleyle yaz.",
     "ornek": "Hayır; takipleri ve yeni gelenlere dönüşü yalnız ben yapıyorum.",
     "etiket": "T sorusu",
-    "olcu": "\"İki hafta kaybolsam döner mi?\" · dürüst cevap (T.0'a girdi)",
+    "olcu": "\"İki hafta kaybolsam döner mi?\" · dürüst cevap",
     "tur": "kisa_metin",
     "zorunlu": true
    }
@@ -3060,7 +3070,7 @@
   "modul": "Büyüme Döngüm",
   "tekrar": "haftalik",
   "satir_birimi": "hafta",
-  "ilk_satir": "Son 30 gün, geriye dönük (W.1); bilinmeyen hücre: tahmin + ? işareti",
+  "ilk_satir": "Son 30 gün, geriye dönük; bilinmeyen hücre: tahmin + ? işareti",
   "alanlar": [
    {
     "anahtar": "hafta_baslangici",
@@ -3327,7 +3337,7 @@
    "soru": "Bugünkü kafes puanın kaç?",
    "aciklama": "Yukarıdaki puan; program bittikten bir ay sonra yeniden ölçeceksin.",
    "etiket": "Tek ölçütüm",
-   "olcu": "Kafes skoru; 58. gün kontrolünde yeniden (T.5)",
+   "olcu": "kafes puanın; 58. gün kontrolünde yeniden bakarsın",
    "tur": "sayi",
    "sonradan_doldurulur": false,
    "not": "kafes_testi değeri; yeniden ölçüm T5.kontrol_gunu"
@@ -3709,7 +3719,7 @@
     "anahtar": "once_sonra_haritasi",
     "aciklama": "Programın başında çözdüğün test ile W aşamasında yeniden çözdüğün test burada yan yana görünür; sen yazmazsın.",
     "etiket": "Önce/sonra haritan",
-    "olcu": "G'deki ilk ölçüm ↔ W.5'teki yeniden ölçüm (yan yana)",
+    "olcu": "ilk ölçümün ve yeniden ölçümün, yan yana",
     "tur": "referans",
     "kaynak_alanlar": [
      "G1.ilk_olcum",
@@ -3722,9 +3732,9 @@
     "soru": "Bir ay sonraki kontrolü takviminde hangi güne koydun?",
     "aciklama": "O gün Kurucu Dosyanı okuyacak, yönetim saatini yapacak ve kafes testini yeniden çözeceksin; tarihi takvimine koy.",
     "etiket": "Kontrol günü (58. gün)",
-    "olcu": "takvimde · o gün: Kurucu Dosyası okuma + yönetim saati + kafes testi (T.1 puanıyla kıyas)",
-    "tur": "tarih",
     "en_gec_gun": 58,
+    "olcu": "takvimde · o gün: Kurucu Dosyası okuma + yönetim saati + kafes testi (ilk puanınla karşılaştır)",
+    "tur": "tarih",
     "zorunlu": true,
     "not": "en geç programın 58. günü (ölçüm penceresi); CEO 2026-10-26"
    },
@@ -4045,7 +4055,7 @@
     "aciklama": "Başlarken yazdığın cümleyi buraya da koy; bu alan isteğe bağlı.",
     "ornek": "Akşamları mesajlarla değil, ailemle olmak istiyorum.",
     "etiket": "Neden başladım",
-    "olcu": "Free.1'deki cümle",
+    "olcu": "İlk derste topluluğa yazdığın cümleyle başlayabilirsin",
     "tur": "kisa_metin",
     "zorunlu": false,
     "not": "topluluk tanışma postunun dosyadaki kopyası"
@@ -4247,7 +4257,7 @@
  },
  {
   "anahtar": "G2",
-  "baslik": "G1 profili ve PDF",
+  "baslik": "Olgunluk profilim ve raporum",
   "ders": "G.2",
   "script": "scriptler/g/G.2-kontrol-noktasi.md",
   "modul": "Gap Raporum",
@@ -4362,7 +4372,7 @@
     "anahtar": "g1_kiyas_boyut",
     "soru": "Testteki kıyasta hangi boyutta önde, aynı ya da geride olduğunu görüyorsun?",
     "aciklama": "Bir boyutu ve konumunu yaz; bu alan isteğe bağlı.",
-    "etiket": "G1 kıyasında önde / aynı / geride olduğum bir boyut",
+    "etiket": "Sektör kıyasında önde / aynı / geride olduğum bir boyut",
     "tur": "kisa_metin",
     "zorunlu": false,
     "kaynak_alanlar": [
@@ -4469,7 +4479,7 @@
     "soru": "G aşamasının başında tahmin ettiğin işle bugün seçtiğin iş arasında ne fark var?",
     "aciklama": "İlk tahmininle bugünkü seçimini bir satırda karşılaştır.",
     "ornek": "Mesajların yorduğunu sanıyordum, asıl zamanı plan yazmak alıyormuş.",
-    "etiket": "G.1'deki tahminle karşılaştırma",
+    "etiket": "İlk tahminimle karşılaştırma",
     "olcu": "bir satır",
     "tur": "kisa_metin",
     "zorunlu": true,
@@ -4582,7 +4592,6 @@
       "anahtar": "odak",
       "soru": "Bu hafta ne yapacaksın?",
       "aciklama": "Yukarıdaki adımı kendi işinle tek cümlede yaz.",
-      "ornek": "Akşam yazdığım mesajları ve dakikaları not edeceğim",
       "etiket": "Bu hafta",
       "tur": "kisa_metin"
      }

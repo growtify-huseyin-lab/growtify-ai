@@ -103,7 +103,7 @@
   tekrar: tek_sefer
   alanlar:
     - {anahtar: takvim_bloklari, soru: "Önümüzdeki dört hafta GROWT'a hangi gün ve saatlerde çalışacaksın?", aciklama: "Takvimine koyduğun günleri ve saatleri yaz.", ornek: "Hafta içi her sabah 08.30–09.00", etiket: "4 haftalık günlük GROWT blokları", olcu: "takvimde; gün ve saat", tur: kisa_metin, zorunlu: true, not: "scriptte ekran görüntüsü; dosyada yazılı gün/saat önerilir"}
-    - {anahtar: neden_basladim, soru: "Bu programa neden başladın?", aciklama: "Başlarken yazdığın cümleyi buraya da koy; bu alan isteğe bağlı.", ornek: "Akşamları mesajlarla değil, ailemle olmak istiyorum.", etiket: "Neden başladım", olcu: "Free.1'deki cümle", tur: kisa_metin, zorunlu: false, not: "topluluk tanışma postunun dosyadaki kopyası"}
+    - {anahtar: neden_basladim, soru: "Bu programa neden başladın?", aciklama: "Başlarken yazdığın cümleyi buraya da koy; bu alan isteğe bağlı.", ornek: "Akşamları mesajlarla değil, ailemle olmak istiyorum.", etiket: "Neden başladım", olcu: "İlk derste topluluğa yazdığın cümleyle başlayabilirsin", tur: kisa_metin, zorunlu: false, not: "topluluk tanışma postunun dosyadaki kopyası"}
   tek_olcut: null
   bagimli: []
   ghl: null
@@ -174,7 +174,7 @@
   not: "Bölüm anahtarı G1 = G.1 dersi; G1 TESTİ (motor) ile karışmasın. Development farklı anahtar isterse G_1 kullanılabilir."
 
 - anahtar: G2
-  baslik: "G1 profili ve PDF"
+  baslik: "Olgunluk profilim ve raporum"
   ders: G.2
   script: scriptler/g/G.2-kontrol-noktasi.md
   modul: Gap Raporum
@@ -213,7 +213,7 @@
   alanlar:
     - {anahtar: yz_alacagi_isler, soru: "Mesleğinde yapay zekânın aldığı ya da alacağı işler neler?", aciklama: "En az üç iş yaz.", ornek: "Örnek menü taslağı · kalori hesabı · sık sorulara ilk cevap", etiket: "Mesleğimde yapay zekânın aldığı / alacağı işler", tur: liste, adet_min: 3, zorunlu: true}
     - {anahtar: bende_kalan, soru: "Mesleğinde sende kalan ve değeri artan şeyler neler?", aciklama: "En az üç şey yaz.", ornek: "Danışanı dinlemek · motivasyonun düştüğü haftayı fark etmek · son kararı vermek", etiket: "Bende kalan ve değer kazanan şeyler", tur: liste, adet_min: 3, zorunlu: true}
-    - {anahtar: g1_kiyas_boyut, soru: "Testteki kıyasta hangi boyutta önde, aynı ya da geride olduğunu görüyorsun?", aciklama: "Bir boyutu ve konumunu yaz; bu alan isteğe bağlı.", etiket: "G1 kıyasında önde / aynı / geride olduğum bir boyut", tur: kisa_metin, zorunlu: false, kaynak_alanlar: [G1]}
+    - {anahtar: g1_kiyas_boyut, soru: "Testteki kıyasta hangi boyutta önde, aynı ya da geride olduğunu görüyorsun?", aciklama: "Bir boyutu ve konumunu yaz; bu alan isteğe bağlı.", etiket: "Sektör kıyasında önde / aynı / geride olduğum bir boyut", tur: kisa_metin, zorunlu: false, kaynak_alanlar: [G1]}
     - {anahtar: meslektas_taramasi, soru: "Mesleğinden hangi üç kişi yapay zekâya hangi işleri devretmiş?", aciklama: "Kamuya açık paylaşım yapan üç meslektaşının ne tür bir iş olduğunu ve yapay zekâya devrettikleri işi yaz; isim yazman gerekmez, bu alan isteğe bağlı.", etiket: "Meslektaş taramasından üç isim ve devrettikleri işler", tur: liste, adet: 3, zorunlu: false, not: "kamuya açık meslektaşlar; kişisel veri değil ama isim içeriyor — README açık nokta"}
   tek_olcut: null
   bagimli: [G2]
@@ -242,7 +242,7 @@
       zorunlu: true
     - {anahtar: baslangic_noktasi, soru: "Bu işlerden hangisiyle başlıyorsun?", aciklama: "Korunmayanlar arasında en çok saatini alan ve puanı en yüksek olan tek işi seç; kararsızsan sana daha çok \"zorundayım\" dedirteni al.", ornek: "Haftalık plan yazmak", etiket: "Seçilmiş 1 başlangıç noktası", tur: kisa_metin, zorunlu: true}
     - {anahtar: neden_bu, soru: "Neden bu işle başlıyorsun?", aciklama: "Tek cümle yaz.", ornek: "Her hafta tekrar ediyor ve en çok zamanımı o alıyor.", etiket: "Neden bu", olcu: "tek cümle", tur: kisa_metin, zorunlu: true}
-    - {anahtar: g1_tahminle_kiyas, soru: "G aşamasının başında tahmin ettiğin işle bugün seçtiğin iş arasında ne fark var?", aciklama: "İlk tahmininle bugünkü seçimini bir satırda karşılaştır.", ornek: "Mesajların yorduğunu sanıyordum, asıl zamanı plan yazmak alıyormuş.", etiket: "G.1'deki tahminle karşılaştırma", olcu: "bir satır", tur: kisa_metin, zorunlu: true, kaynak_alanlar: [G1.yoran_is, G1.tahmini_saat]}
+    - {anahtar: g1_tahminle_kiyas, soru: "G aşamasının başında tahmin ettiğin işle bugün seçtiğin iş arasında ne fark var?", aciklama: "İlk tahmininle bugünkü seçimini bir satırda karşılaştır.", ornek: "Mesajların yorduğunu sanıyordum, asıl zamanı plan yazmak alıyormuş.", etiket: "İlk tahminimle karşılaştırma", olcu: "bir satır", tur: kisa_metin, zorunlu: true, kaynak_alanlar: [G1.yoran_is, G1.tahmini_saat]}
   tek_olcut: null
   bagimli: [G1, G4]
   ghl: null
@@ -272,7 +272,7 @@
   tekrar: tek_sefer
   alanlar:
     - {anahtar: gap_raporu, aciklama: "Profilin, sektör resmin, Fırsat Haritan, Bedel kartın ve İlk 30 Günün kendiliğinden derlenir; sen yazmazsın.", etiket: "Gap Raporum", olcu: "5 parça (profil · sektör resmi · Fırsat Haritası · Bedel kartı · İlk 30 Günüm)", tur: referans, kaynak_alanlar: [G2, G3, G4, G5, G6], not: "derlenir; öğrenci yazmaz; İlk 30 Günüm bu sayfanın kendi alanları"}
-    - {anahtar: dort_hafta_odak, soru: "Seçtiğin işle dört hafta boyunca ne yapacaksın?", aciklama: "Fırsat Haritası'nda seçtiğin işi bu plana koy. 1. hafta: hiçbir şeyi değiştirme, kaç kez yaptığını ve kaç dakika sürdüğünü not et. 2. hafta: bir kez yapay zekâyla dene. 3. hafta: isimleri silip kendi örneklerini ver, sonucu kendine benzet. 4. hafta: her seferinde böyle yap ve ilk haftayla karşılaştır.", etiket: "İlk 30 Günüm: dört haftam", olcu: "her haftaya tek cümle", tur: tablo, satirlar: ["Hafta 1", "Hafta 2", "Hafta 3", "Hafta 4"], sutunlar: [{anahtar: odak, soru: "Bu hafta ne yapacaksın?", aciklama: "Yukarıdaki adımı kendi işinle tek cümlede yaz.", ornek: "Akşam yazdığım mesajları ve dakikaları not edeceğim", etiket: "Bu hafta", tur: kisa_metin}], zorunlu: true}
+    - {anahtar: dort_hafta_odak, soru: "Seçtiğin işle dört hafta boyunca ne yapacaksın?", aciklama: "Fırsat Haritası'nda seçtiğin işi bu plana koy. 1. hafta: hiçbir şeyi değiştirme, kaç kez yaptığını ve kaç dakika sürdüğünü not et. 2. hafta: bir kez yapay zekâyla dene. 3. hafta: isimleri silip kendi örneklerini ver, sonucu kendine benzet. 4. hafta: her seferinde böyle yap ve ilk haftayla karşılaştır.", etiket: "İlk 30 Günüm: dört haftam", olcu: "her haftaya tek cümle", tur: tablo, satirlar: ["Hafta 1", "Hafta 2", "Hafta 3", "Hafta 4"], sutunlar: [{anahtar: odak, soru: "Bu hafta ne yapacaksın?", aciklama: "Yukarıdaki adımı kendi işinle tek cümlede yaz.", etiket: "Bu hafta", tur: kisa_metin}], zorunlu: true}
     - {anahtar: uc_engel, soru: "Seni yolda durdurabilecek üç engel ne ve her birini nasıl aşacaksın?", aciklama: "Her engelin yanına önceden düşündüğün çözümü yaz.", ornek: "Akşam yorgun oluyorum → çalışmayı sabaha alıyorum", etiket: "3 engel + önceden çözüm", tur: liste, adet: 3, zorunlu: true}
     - {anahtar: neden_onemli, soru: "Bu dört hafta senin için neden önemli?", aciklama: "Tek cümle yaz; zorlandığında bunu okuyacaksın.", ornek: "Akşamlarımı geri almak istiyorum.", etiket: "\"Neden önemli\" cümlesi", tur: kisa_metin, zorunlu: true}
     - {anahtar: sabit_saat, soru: "Takviminde bu iş için hangi sabit saati ayırdın?", aciklama: "Gün ve saat yaz.", ornek: "Her sabah 08.30", etiket: "Takvimde sabit bir saat", tur: kisa_metin, zorunlu: true}

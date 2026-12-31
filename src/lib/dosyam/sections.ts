@@ -18,6 +18,7 @@ export interface FieldDef {
   adet_min?: number;
   adet_max?: number;
   secenekler?: string[];
+  secenek_adlari?: Record<string, string>; // kayıtlı değer → ekranda görünen ad (değer aynı kalır)
   coklu?: boolean;
   sutunlar?: FieldDef[];
   satirlar?: string[];
@@ -179,9 +180,9 @@ function render(f: FieldDef, v: unknown): string {
         })
         .join("\n");
     }
-    return v.map((x, i) => `${i + 1}. ${String(x)}`).join("\n");
+    return v.map((x, i) => `${i + 1}. ${f.secenek_adlari?.[String(x)] ?? String(x)}`).join("\n");
   }
-  return String(v);
+  return f.secenek_adlari?.[String(v)] ?? String(v);
 }
 
 export function renderSection(s: SectionDef, data: Clean, only?: string[]): string {

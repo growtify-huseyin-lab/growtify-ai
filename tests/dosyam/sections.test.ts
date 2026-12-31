@@ -1,7 +1,7 @@
 // Bölüm tanımları ve GHL yansıması testleri. Çalıştırma: npm run test:dosyam
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cleanData, fieldKeyFromName, getSection, loadSections, missingRequired, modules, outboxFor } from "../../src/lib/dosyam/sections";
+import { cleanData, fieldKeyFromName, getSection, loadSections, missingRequired, modules, outboxFor, renderSection } from "../../src/lib/dosyam/sections";
 
 test("tanımlar: 51 bölüm (Free/BB/G dahil, en başta), anahtarlar tekil", () => {
   const all = loadSections();
@@ -62,4 +62,14 @@ test("Harita tamam etiketi yalnız 9 satırın hepsi onaylıyken", () => {
 
 test("1. partide GHL alanı olmayan bölüm kuyruğa bir şey koymaz", () => {
   assert.deepEqual(outboxFor(getSection("W1")!, 1, {}, new Set()), []);
+});
+
+test("seçenek adı: kayıtlı değer aynı kalır, öğrenci adı görür; her adın bir seçeneği var", () => {
+  const w1 = getSection("W1")!;
+  const data = cleanData(w1, { donulecek_o_dersi: "OV.3" });
+  assert.equal(data.donulecek_o_dersi, "OV.3");
+  assert.match(renderSection(w1, data), /: Teklif$/m);
+  for (const s of loadSections())
+    for (const f of s.alanlar)
+      if (f.secenek_adlari) assert.deepEqual(Object.keys(f.secenek_adlari).sort(), [...(f.secenekler ?? [])].sort());
 });
