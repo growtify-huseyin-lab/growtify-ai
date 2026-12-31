@@ -4499,9 +4499,9 @@
   "alanlar": [
    {
     "anahtar": "uc_rakam",
-    "aciklama": "Bu G testinden gelir; sen yazmazsın.",
-    "etiket": "G1'den üç rakam",
-    "olcu": "yılda geri dönecek saat · kaçan ₺ · boş kapasite ₺/ay",
+    "aciklama": "Test sonucundaki Hareketsizliğin Bedeli kutusundan gelir; sen yazmazsın. Tahmindir, söz değildir.",
+    "etiket": "Üç rakamım",
+    "olcu": "yılda sana kalabilecek saat · kaçan müşterilerin karşılığı · aylık boş kapasite",
     "tur": "referans",
     "kaynak_alanlar": [
      "G1.bedel_saat",
@@ -4512,9 +4512,9 @@
    },
    {
     "anahtar": "operasyonel_borc",
-    "soru": "Operasyonel borç testinde hangi maddelere 'evet' dedin?",
-    "aciklama": "Evet dediğin maddeleri olduğu gibi yaz.",
-    "etiket": "Operasyonel borç testinde \"evet\" dediğim maddeler",
+    "soru": "Bu dört sorudan hangilerine evet diyorsun?",
+    "aciklama": "Seviyenin altındaki işlerle mi uğraşıyorsun? Gün boyu meşgul olup akşam az şey ürettiğini mi görüyorsun? Aynı açıklamayı her müşteriye baştan mı yapıyorsun? Birine iş verip sonra geri mi alıyorsun? Evet dediklerini yaz; hiçbiri yoksa \"yok\" yaz.",
+    "etiket": "Operasyonel borcum",
     "tur": "liste",
     "zorunlu": true
    },
@@ -4553,7 +4553,7 @@
     "anahtar": "gap_raporu",
     "aciklama": "Profilin, sektör resmin, Fırsat Haritan, Bedel kartın ve İlk 30 Günün kendiliğinden derlenir; sen yazmazsın.",
     "etiket": "Gap Raporum",
-    "olcu": "5 parça (profil · sektör resmi · Fırsat Haritası · Bedel kartı · İlk 30 Günüm); G.1 ile aynı",
+    "olcu": "5 parça (profil · sektör resmi · Fırsat Haritası · Bedel kartı · İlk 30 Günüm)",
     "tur": "referans",
     "kaynak_alanlar": [
      "G2",
@@ -4566,10 +4566,10 @@
    },
    {
     "anahtar": "dort_hafta_odak",
-    "soru": "Önümüzdeki dört haftanın her biri için tek odağın ne?",
-    "aciklama": "Her haftaya tek bir odak yaz.",
-    "etiket": "İlk 30 Günüm: 4 hafta × tek odak",
-    "olcu": "program / deneme / ölçüm şeritleri",
+    "soru": "Seçtiğin işle dört hafta boyunca ne yapacaksın?",
+    "aciklama": "Fırsat Haritası'nda seçtiğin işi bu plana koy. 1. hafta: hiçbir şeyi değiştirme, kaç kez yaptığını ve kaç dakika sürdüğünü not et. 2. hafta: bir kez yapay zekâyla dene. 3. hafta: isimleri silip kendi örneklerini ver, sonucu kendine benzet. 4. hafta: her seferinde böyle yap ve ilk haftayla karşılaştır.",
+    "etiket": "İlk 30 Günüm: dört haftam",
+    "olcu": "her haftaya tek cümle",
     "tur": "tablo",
     "satirlar": [
      "Hafta 1",
@@ -4580,10 +4580,10 @@
     "sutunlar": [
      {
       "anahtar": "odak",
-      "soru": "Bu hafta tek odağın ne?",
-      "aciklama": "Tek bir iş ya da hedef yaz.",
-      "ornek": "Haftalık plan taslağını yapay zekâyla hazırlamak",
-      "etiket": "Tek odak",
+      "soru": "Bu hafta ne yapacaksın?",
+      "aciklama": "Yukarıdaki adımı kendi işinle tek cümlede yaz.",
+      "ornek": "Akşam yazdığım mesajları ve dakikaları not edeceğim",
+      "etiket": "Bu hafta",
       "tur": "kisa_metin"
      }
     ],
@@ -4619,10 +4619,10 @@
    },
    {
     "anahtar": "olcum_gunlugu",
-    "soru": "Ölçüm günlüğüne hangi başlığı koyuyorsun?",
-    "aciklama": "Neyi ölçeceğini anlatan kısa bir başlık yaz; bu alan isteğe bağlı.",
-    "ornek": "Plan yazma süresi",
-    "etiket": "Ölçüm günlüğü başlığı",
+    "soru": "Bu iş eskiden kaç dakika sürüyordu, şimdi kaç dakika?",
+    "aciklama": "İlk haftanın dakikasını şimdi yaz, dört haftanın sonunda yanına yenisini ekle. W aşamasında başlangıç verin olacak.",
+    "ornek": "Eski: __ dk · Yeni: __ dk",
+    "etiket": "Eski ve yeni dakika",
     "tur": "kisa_metin",
     "zorunlu": false
    }

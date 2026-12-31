@@ -263,7 +263,7 @@ export default function BolumForm({ id, fields, refs, initial, version, status, 
             {f.zorunlu && !f.sonradan_doldurulur ? <span className="text-red-500"> *</span> : null}
           </p>
           {f.aciklama && <p className="text-sm text-gray-600 dark:text-slate-400">{f.aciklama}</p>}
-          {f.olcu && <p className="mb-2 text-xs text-gray-400 dark:text-slate-500">{f.aciklama ? `Uzunluk: ${f.olcu}` : f.olcu}</p>}
+          {f.olcu && <p className="mb-2 text-xs text-gray-400 dark:text-slate-500">{f.olcu}</p>}
           {f.sonradan_doldurulur && <p className="mb-2 text-xs text-gray-400 dark:text-slate-500">Bunu sonra, sonucu gördüğünde doldurursun.</p>}
           {f.tur !== "referans" && f.referans && <KaynakKutusu f={f} refs={refs} />}
           {f.tur === "referans" ? (

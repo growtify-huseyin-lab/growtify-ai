@@ -113,6 +113,24 @@ function topTaskLabel(config: G1ResolvedConfig, answers: G1Answers): string {
   return q?.selectOptions?.find((o) => o.value === v)?.label ?? "asıl işin";
 }
 
+export interface G1CostNumbers {
+  saat: number; // yılda geri dönebilecek saat
+  kacan: number; // son 1 yılda kaçan müşterilerin karşılığı (TL)
+  kapasite: number; // aylık boş kapasite (TL)
+}
+
+// Sonuç ekranındaki "Hareketsizliğin Bedeli" kutusu ile Çalışma Dosyam G6 kartı aynı rakamı buradan alır.
+export function costNumbers(answers: Record<string, unknown>): G1CostNumbers {
+  const mp = UX.cost_model.midpoints;
+  const hours = Number(answers["n_hours_task"]);
+  const incomeMid = mp.n_income[String(answers["n_income"])] ?? 0;
+  return {
+    saat: Number.isFinite(hours) && hours > 0 ? Math.round(hours * 0.7) * 52 : 0,
+    kacan: (mp.n_missed[String(answers["n_missed"])] ?? 0) * incomeMid * 6,
+    kapasite: (mp.n_capacity[String(answers["n_capacity"])] ?? 0) * incomeMid,
+  };
+}
+
 function buildCost(
   config: G1ResolvedConfig,
   answers: G1Answers,
@@ -121,12 +139,8 @@ function buildCost(
   const topTask = topTaskLabel(config, answers);
   const hours = Number(answers["n_hours_task"]);
   const missedMid = mp.n_missed[String(answers["n_missed"])] ?? 0;
-  const incomeMid = mp.n_income[String(answers["n_income"])] ?? 0;
   const capacityMid = mp.n_capacity[String(answers["n_capacity"])] ?? 0;
-
-  const savedYear = Number.isFinite(hours) && hours > 0 ? Math.round(hours * 0.7) * 52 : 0;
-  const lostRevenueYear = missedMid * incomeMid * 6;
-  const openCapacityMonth = capacityMid * incomeMid;
+  const { saat: savedYear, kacan: lostRevenueYear, kapasite: openCapacityMonth } = costNumbers(answers);
 
   const lines: string[] = [];
   if (savedYear > 0) {
