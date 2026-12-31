@@ -1,6 +1,7 @@
 // G1 / DeepGap — push result back to the GHL contact (server-only).
 // We already know contactId from the verified token, so we PUT custom fields
 // directly (no upsert-by-email). Mirrors the pattern in test/lib/ghl-client.ts.
+import { costNumbers } from "./synthesis";
 import type { G1Comparison, G1PriorResult, G1Result, G1Synthesis } from "./types";
 
 // Real GHL custom field IDs — created by ghl-specialist 2026-06-17 in location
@@ -99,13 +100,14 @@ export interface G1ContactLookup {
 }
 
 // Compact JSON snapshot of the first assessment, stored write-once in g1_baseline.
-function buildBaselineJson(result: G1Result): string {
+export function buildBaselineJson(result: G1Result): string {
   const d: Record<string, number> = {};
   for (const dim of result.dimensions) d[dim.id] = dim.score;
-  return JSON.stringify({ o: result.overall, a: result.levelLabel, t: result.completedAt, d });
+  const c = costNumbers(result.quant);
+  return JSON.stringify({ o: result.overall, a: result.levelLabel, t: result.completedAt, d, b: [c.saat, c.kacan, c.kapasite] });
 }
 
-function parseBaseline(
+export function parseBaseline(
   customFields: Array<{ id?: string; value?: unknown; field_value?: unknown }> | undefined,
   baselineFieldId: string | null,
 ): G1PriorResult | undefined {
@@ -119,6 +121,7 @@ function parseBaseline(
       a?: string;
       t?: string;
       d?: Record<string, number>;
+      b?: number[]; // bedel: [saat/yıl, kaçan TL, boş kapasite TL/ay]
     };
     if (typeof j.o !== "number") return undefined;
     const dims = j.d
@@ -131,6 +134,10 @@ function parseBaseline(
       archetype: j.a ?? "",
       gapSummary: "",
       dims,
+      cost:
+        Array.isArray(j.b) && j.b.length === 3 && j.b.every((n) => Number.isFinite(n))
+          ? { saat: j.b[0], kacan: j.b[1], kapasite: j.b[2] }
+          : undefined,
     };
   } catch {
     return undefined;

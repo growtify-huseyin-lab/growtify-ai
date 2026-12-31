@@ -144,6 +144,7 @@ export interface G1PriorResult {
   archetype: string; // stored level/archetype label
   gapSummary: string; // short stored summary (built at writeback)
   dims: { id: string; score: number }[]; // Creative dimId -> score
+  cost?: { saat: number; kacan: number; kapasite: number }; // yalnız ilk ölçümde (g1_baseline) saklanır; eski sonuçlarda yok
 }
 
 export interface G1BeforeAfter {

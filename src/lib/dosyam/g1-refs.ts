@@ -9,8 +9,9 @@ const DIM_LABEL: Record<string, string> = Object.fromEntries(
   (config.scoring.dimensions as { id: string; label: string }[]).map((d) => [d.id, d.label]),
 );
 
-// Bu anahtarların karşılığı testte yok (ör. bedel kartı rakamları): kutu boş kalır, "G testini çözdüğünde…" yazar.
-export const G1_ENGINE_KEYS = ["profil", "pdf", "seviye", "en_zayif_halka", "en_dusuk_pencere", "ilk_olcum", "yeniden_olcum"];
+// Listede olmayan anahtarın karşılığı testte yok: kutu boş kalır, "G testini çözdüğünde…" yazar.
+const BEDEL_KEYS = ["bedel_saat", "bedel_kacan_tl", "bedel_bos_kapasite"];
+export const G1_ENGINE_KEYS = ["profil", "pdf", "seviye", "en_zayif_halka", "en_dusuk_pencere", "ilk_olcum", "yeniden_olcum", ...BEDEL_KEYS];
 
 const puan = (n: number) => n.toLocaleString("tr-TR", { maximumFractionDigits: 1 });
 const tarih = (iso: string) => {
@@ -37,6 +38,24 @@ function olcum(baslik: string, r: G1PriorResult): string {
   return [`${baslik}${t ? ` (${t})` : ""}: ${r.archetype} · genel ${puan(r.overall)}/5`, boyutlar(r)].filter(Boolean).join("\n");
 }
 
+// Bedel kartının üç rakamı (G6). Rakamlar ilk ölçümün kaydında; 2026-12-31 öncesi sonuçlarda yok → rapora yönlendirir.
+export function bedelRefs(ilk: G1PriorResult | undefined, keys: string[]): Record<string, string> {
+  if (!keys.length) return {};
+  const c = ilk?.cost;
+  if (!c) return { [keys[0]]: "Testi çözdün, ama bu üç rakam sonucunla birlikte kaydedilmemiş. Test raporundaki Hareketsizliğin Bedeli kutusunda bulursun." };
+  const satir: Record<string, string> = {
+    bedel_saat: c.saat > 0 ? `Yılda sana kalabilecek saat: yaklaşık ${puan(c.saat)}` : "",
+    bedel_kacan_tl: c.kacan > 0 ? `Kaçan müşterilerin karşılığı (son 1 yıl): yaklaşık ${puan(c.kacan)} TL` : "",
+    bedel_bos_kapasite: c.kapasite > 0 ? `Aylık boş kapasite: yaklaşık ${puan(c.kapasite)} TL` : "",
+  };
+  const out: Record<string, string> = {};
+  for (const k of keys) {
+    const v = satir[k.split(".")[1]];
+    if (v) out[k] = v;
+  }
+  return Object.keys(out).length ? out : { [keys[0]]: "Testteki cevaplarından hesaplanacak bir rakam çıkmadı." };
+}
+
 // İstenen "G1.<alan>" anahtarlarının metinleri; test çözülmemişse boş nesne.
 export async function g1Refs(contactId: string, keys: string[]): Promise<Record<string, string>> {
   const want = keys.filter((k) => G1_ENGINE_KEYS.includes(k.split(".")[1] ?? ""));
@@ -45,7 +64,7 @@ export async function g1Refs(contactId: string, keys: string[]): Promise<Record<
   const son = c?.found ? c.prior : undefined;
   if (!son) return {};
   const ilk = c?.baseline ?? (son.attempt <= 1 ? son : undefined);
-  const out: Record<string, string> = {};
+  const out = bedelRefs(ilk, want.filter((k) => BEDEL_KEYS.includes(k.split(".")[1])));
   for (const k of want) {
     const alan = k.split(".")[1];
     let v = "";
