@@ -130,7 +130,7 @@ export async function POST(request: Request) {
       const buf = await generateSinglePagePdfFromHtml(html);
       const up = await uploadPdfToContact(fid, buf, getPdfFilename(fname));
       pdfUrl = up.ok ? (up as { urls?: string[] }).urls?.[0] : undefined;
-      console.log(`[g1/submit] pdf ok=${up.ok} url=${pdfUrl ?? ("error" in up ? up.error : "")}`);
+      console.log(`[g1/submit] pdf ok=${up.ok} ${"error" in up ? up.error : ""}`);
     } catch (e) {
       console.error("[g1/submit] pdf flow error:", (e as Error).message);
     }

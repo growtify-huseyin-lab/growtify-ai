@@ -5,8 +5,7 @@
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
-    console.log("[quiz/submit-purchase] body", body);
+    await request.json(); // gövde kişi bilgisi taşır: kayda yazılmaz
     // TODO: forward attribution (email, quiz_score, discount) to GHL pipeline.
     return Response.json({ ok: true });
   } catch (err) {

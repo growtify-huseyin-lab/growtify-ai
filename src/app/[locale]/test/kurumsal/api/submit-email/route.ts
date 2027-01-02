@@ -45,16 +45,6 @@ export async function POST(request: Request) {
     state = { ...state, ...results };
   }
 
-  console.log(
-    "[kurumsal/submit-email] outgoing →",
-    JSON.stringify({
-      email: state.email,
-      firstName: state.firstName,
-      tags: buildGhlTags(state),
-      customFields: buildGhlCustomFields(state),
-    }, null, 2),
-  );
-
   // ========== FAST PATH (blocking — ~3s) ==========
 
   // 1. Upsert contact — reuse bireysel ghl-client with kurumsal mapping
@@ -116,7 +106,7 @@ export async function POST(request: Request) {
 
     const body = await res.json().catch(() => ({})) as Record<string, unknown>;
     if (!res.ok) {
-      console.error("[kurumsal/submit-email] GHL upsert failed:", body);
+      console.error("[kurumsal/submit-email] GHL upsert failed:", res.status);
       return Response.json({ ok: false, error: "ghl_upsert_failed" }, { status: 200 });
     }
 
@@ -197,7 +187,7 @@ async function backgroundPdfFlow(
     const { generatePdfFromHtml } = await import("../../../lib/pdf-generate");
     const pdfBuffer = await generatePdfFromHtml(html);
     const filename = `growtify-kurumsal-rapor-${(state.firstName || "rapor").toLowerCase().replace(/\s+/g, "-")}.pdf`;
-    console.log(`[kurumsal/bg] PDF generated — ${filename} (${pdfBuffer.length} bytes)`);
+    console.log(`[kurumsal/bg] PDF generated (${pdfBuffer.length} bytes)`);
 
     const uploadResult = await uploadPdfToContact(contactId, pdfBuffer, filename);
     if (!uploadResult.ok) {
@@ -206,7 +196,7 @@ async function backgroundPdfFlow(
     }
 
     const pdfUrl = uploadResult.urls?.[0];
-    console.log(`[kurumsal/bg] PDF uploaded — url=${pdfUrl}`);
+    console.log(`[kurumsal/bg] PDF uploaded ok=${Boolean(pdfUrl)}`);
 
     if (pdfUrl) {
       await Promise.all([
