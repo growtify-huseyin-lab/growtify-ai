@@ -10,6 +10,7 @@
 //   dom-text.json         GHL kodunda sabit yazılı, katalogda olmayan metinler (birebir eşleşme)
 //   dom-rules.json        sayı içeren kalıplar için [düzenli ifade, karşılık] ("1 - 10 of 50" → "1 - 10 / 50")
 //   frames.json           iframe ile gömülen GHL uygulamaları → public/crm/frames/<id>.json (ana katalogda yok)
+//                         ("text": yalnız o çerçevede birebir metin; "rules": yalnız o çerçevede [desen, karşılık])
 //   dom-pages.json        yalnız bir sayfada geçerli metinler { "/settings/labs": { İngilizce: Türkçe } } (sunucudan gelen
 //                         parçalı açıklamalar; "From" gibi kısa parçalar başka ekranları bozmasın diye genel sözlüğe yazılmaz)
 import fs from "fs";
@@ -182,6 +183,8 @@ for (const id of frameIds) {
   }
   // Yalnız o uygulamada geçerli birebir metinler (ör. sunucudan gelen tür adları): frames.json "<id>".text
   if (frames[id].text) fc.text = { ...fc.text, ...clean(frames[id].text) };
+  // Yalnız o uygulamada geçerli kalıplar ([desen, karşılık]): frames.json "<id>".rules — genel kalıplardan önce denenir.
+  if (frames[id].rules) fc.textRules = [...frames[id].rules, ...fc.textRules];
   // İç içe çerçeve: bu uygulamanın kendi gömdüğü GHL uygulamaları da vekilden açılır ({GHL adresi: vekil adresi};
   // yükleyici nestedProxyMap). Kapatmak için frames.json'dan "nested" silinir (ya da crm-config.json "frames" ile hepsi).
   if (frames[id].nested) fc.nested = frames[id].nested;
