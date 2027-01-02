@@ -408,5 +408,8 @@
   "Tüm $1 sohbetlerini görüntüle"
  ],
   ["^Search (\\d+) connectors$", "$1 bağlayıcıda ara"],
-  ["^(\\d+) connectors?$", "$1 bağlayıcı"]
+  ["^(\\d+) connectors?$", "$1 bağlayıcı"],
+  ["^Delete (\\d+) [Cc]ontacts?\\?$", "$1 kişi silinsin mi?"],
+  ["^Delete (\\d+) [Cc]ompan(?:y|ies)\\?$", "$1 şirket silinsin mi?"],
+  ["^Delete (\\d+) [Oo]pportunit(?:y|ies)\\?$", "$1 fırsat silinsin mi?"]
 ]

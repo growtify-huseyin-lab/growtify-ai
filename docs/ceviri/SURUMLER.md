@@ -24,7 +24,7 @@ bu dosyanın o anki özetidir.
 | Öğrenci paneli | panel.growtify.ai (GHL Client Portal) | **2.8.0** | Yayında |
 | Ödeme sayfası | odeme.growtify.app (GHL ödeme linki) | **1.2.0** | Yayında (2026-11-02, Worker 9c3284d1) |
 | Program satın alma sayfası | panel.growtify.ai/courses/offers/* | **1.1.0** | Yayında |
-| CRM | Growtify.app CRM (admin.growtify.app) | **1.31.2** | Yayında — varsayılan Türkçe (Harrington Housing ve Rentser İngilizce) |
+| CRM | Growtify.app CRM (admin.growtify.app) | **1.31.3** | Yayında — varsayılan Türkçe (Harrington Housing ve Rentser İngilizce) |
 | CRM iframe ekranları: takvim ayarları, İşletme Profili, E-posta Hizmetleri, Otomasyon, E-postalar, Satış Ortaklığı, Sohbet Sağlayıcıları | crm-takvim / crm-ayarlar / crm-eposta / crm-otomasyon / crm-epostalar / crm-ortaklik / crm-sohbet .growtify.app (workers/crm-frames) | **1.4.3** | Yayında |
 | Yapay Zeka Stüdyosu | crm-studyo.growtify.app (leadgen-vibe-ai-builder) | **1.6.0** | Yayında |
 | Form / Anket / Test oluşturucu | crm-formlar.growtify.app (leadgen-apps-form-survey-builder) | **1.6.3** | Yayında |
@@ -36,6 +36,8 @@ bu dosyanın o anki özetidir.
 ## Değişiklik kaydı
 
 ### CRM (Growtify.app CRM)
+- **1.31.3** — 2027-01-02 — Takvim müsaitliğinde Perşembe "Sıklık" görünüyordu ("Thu" → "Per" → "Sıklık" zincirleme çeviri);
+  düzeltildi, derleyici artık bu zinciri yakalayıp durur. Toplu silme penceresi, İşletme Profili'nde ülke ve para birimi.
 - **1.31.2** — 2027-01-02 — Yeni açılan hesapta görülenler: "₺" simgeli tutarlar Türkçe biçimde (₺4.549,00 · ₺3,93 B),
   Başlangıç sayfası ve alt hesap formunda "CRM" yerine panel / müşteri takibi, posta kodu örneği, "Kişi ara".
 - **1.31.1** — 2027-01-02 — Canlı ekran kontrolünde eylem listesinde kalan son dört ad (kişi birleştirme, e-posta doğrulama,
