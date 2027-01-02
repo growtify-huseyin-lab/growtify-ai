@@ -36,6 +36,13 @@ const compiles = (m) => {
 const instances = {};
 let count = 0, same = 0;
 const broken = [];
+// Zincir denetimi: bir karşılık başka bir satırın İngilizcesiyle aynıysa ekranda ikinci kez çevrilir
+// ("Thu" → "Per" → "Sıklık"; 1.31.3'te Perşembe böyle bozulmuştu).
+{
+  const d = src("dom-text.json");
+  const chain = Object.entries(d).filter(([, v]) => Object.prototype.hasOwnProperty.call(d, v) && d[v] !== v);
+  if (chain.length) throw new Error("dom-text.json zincirleme çeviri: " + chain.map(([k, v]) => `${k} → ${v} → ${d[v]}`).join(", "));
+}
 for (const [fullKey, value] of Object.entries(tr)) {
   const sep = fullKey.indexOf("::");
   const id = fullKey.slice(0, sep);

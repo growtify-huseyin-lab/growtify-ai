@@ -8,7 +8,8 @@
  "crmset": {
   "origin": "https://client-app-crm-settings.leadconnectorhq.com",
   "proxy": "https://crm-ayarlar.growtify.app",
-  "screens": "Ayarlar > İşletme Profili"
+  "screens": "Ayarlar > İşletme Profili",
+  "text": { "Turkey": "Türkiye", "Turkish Lira": "Türk lirası", "Choose one..": "Birini seç.." }
  },
  "isv": {
   "origin": "https://ghl-isv-app-prod.leadconnectorhq.com",
