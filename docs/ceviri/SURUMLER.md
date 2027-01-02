@@ -24,7 +24,7 @@ bu dosyanın o anki özetidir.
 | Öğrenci paneli | panel.growtify.ai (GHL Client Portal) | **2.8.0** | Yayında |
 | Ödeme sayfası | odeme.growtify.app (GHL ödeme linki) | **1.2.0** | Yayında (2026-11-02, Worker 9c3284d1) |
 | Program satın alma sayfası | panel.growtify.ai/courses/offers/* | **1.1.0** | Yayında |
-| CRM | Growtify.app CRM (admin.growtify.app) | **1.30.0** | Yayında — varsayılan Türkçe (Harrington Housing ve Rentser İngilizce) |
+| CRM | Growtify.app CRM (admin.growtify.app) | **1.30.1** | Yayında — varsayılan Türkçe (Harrington Housing ve Rentser İngilizce) |
 | CRM iframe ekranları: takvim ayarları, İşletme Profili, E-posta Hizmetleri, Otomasyon, E-postalar, Satış Ortaklığı, Sohbet Sağlayıcıları | crm-takvim / crm-ayarlar / crm-eposta / crm-otomasyon / crm-epostalar / crm-ortaklik / crm-sohbet .growtify.app (workers/crm-frames) | **1.4.3** | Yayında |
 | Yapay Zeka Stüdyosu | crm-studyo.growtify.app (leadgen-vibe-ai-builder) | **1.6.0** | Yayında |
 | Form / Anket / Test oluşturucu | crm-formlar.growtify.app (leadgen-apps-form-survey-builder) | **1.6.3** | Yayında |
@@ -36,6 +36,9 @@ bu dosyanın o anki özetidir.
 ## Değişiklik kaydı
 
 ### CRM (Growtify.app CRM)
+- **1.30.1** — 2027-01-02 — İş akışı "Eylem ekle" listesinde İngilizce kalan eylem adları (GHL adları cümle düzenine çevirdi ve
+  sunucudan gönderiyor, katalogda yok): Edit conversation, Add task, Modify contact engagement score, Add/Remove contact
+  followers ve benzer 20 ad. Yapay Zeka Ajanları: Weekly Creative Studio.
 - **1.30.0** — 2027-01-02 — GHL güncellemesi (2026-12-25…2027-01-02, bekçi #282). Gömülü ekranlar 80 metin (iş akışı 71:
   tetikleyici kaydetme uyarıları, gelen webhook doğrulaması; stüdyo 7, takvim 2). Ana ekran: 7.904 yeni + 49 değişen anahtar,
   4.977 benzersiz metin yeni çevrildi. Başlıca: **yeni "Alt hesap oluştur" penceresi** (`locationsApp.createSubAccountV2`) ve alt
