@@ -24,7 +24,7 @@ bu dosyanın o anki özetidir.
 | Öğrenci paneli | panel.growtify.ai (GHL Client Portal) | **2.8.0** | Yayında |
 | Ödeme sayfası | odeme.growtify.app (GHL ödeme linki) | **1.2.0** | Yayında (2026-11-02, Worker 9c3284d1) |
 | Program satın alma sayfası | panel.growtify.ai/courses/offers/* | **1.1.0** | Yayında |
-| CRM | Growtify.app CRM (admin.growtify.app) | **1.31.0** | Yayında — varsayılan Türkçe (Harrington Housing ve Rentser İngilizce) |
+| CRM | Growtify.app CRM (admin.growtify.app) | **1.31.1** | Yayında — varsayılan Türkçe (Harrington Housing ve Rentser İngilizce) |
 | CRM iframe ekranları: takvim ayarları, İşletme Profili, E-posta Hizmetleri, Otomasyon, E-postalar, Satış Ortaklığı, Sohbet Sağlayıcıları | crm-takvim / crm-ayarlar / crm-eposta / crm-otomasyon / crm-epostalar / crm-ortaklik / crm-sohbet .growtify.app (workers/crm-frames) | **1.4.3** | Yayında |
 | Yapay Zeka Stüdyosu | crm-studyo.growtify.app (leadgen-vibe-ai-builder) | **1.6.0** | Yayında |
 | Form / Anket / Test oluşturucu | crm-formlar.growtify.app (leadgen-apps-form-survey-builder) | **1.6.3** | Yayında |
@@ -36,6 +36,8 @@ bu dosyanın o anki özetidir.
 ## Değişiklik kaydı
 
 ### CRM (Growtify.app CRM)
+- **1.31.1** — 2027-01-02 — Canlı ekran kontrolünde eylem listesinde kalan son dört ad (kişi birleştirme, e-posta doğrulama,
+  fırsata ilişkili kayıt ekleme ve kaldırma).
 - **1.31.0** — 2027-01-02 — Ana ekran taraması tamamlandı (58 sayfa, kalan 457 anahtar: Yapay Zekaya Sor aday bulma,
   yapay zeka kampanyası kitle seçici, ilişkili kayıt alanları). İş akışında "Eylem ekle" ve "Tetikleyici ekle" listeleri
   baştan sona ekranda gezildi, İngilizce kalan yaklaşık 190 ad çevrildi (GHL bu adları sunucudan veriyor, katalogda yok →
