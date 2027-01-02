@@ -3573,6 +3573,7 @@
    "exportSuccess": "Attendees exported successfully",
    "exportFailed": "Failed to export attendees",
    "liveRoomGenerateFailed": "Could not generate live room link. Falling back to custom location.",
+   "createSuccess": "Event created successfully",
    "createFailed": "Failed to create event",
    "updateFailed": "Failed to update event"
   },
@@ -3590,6 +3591,12 @@
   "next": "Next",
   "updateEvent": "Update Event",
   "createEvent": "Create Event",
+  "lock": {
+   "public": "Public",
+   "levelBased": "Level Based",
+   "courseMembers": "Course Members",
+   "privateChannel": "Private Channel"
+  },
   "attendees": {
    "guestCount": "0 guests | 1 guest | {count} guests",
    "guestList": "Guest List",
@@ -4227,24 +4234,51 @@
     "unlockLevelPlaceholder": "Select a level",
     "createCourseHint": "Don't see your course?",
     "createCourseLink": "Create one in Learning",
+    "createEventHint": "Don't see your event?",
+    "createEventLink": "Create one in Events",
     "removeRewardTitle": "Remove reward?",
     "removeCourseRewardSubtitle": "When you save, this unlocks the course for your whole community.",
+    "removeEventRewardSubtitle": "When you save, this unlocks the event for your whole community.",
     "removeLevelTag": "Level {level} · {name}",
     "removeVisibilityFreeTitle": "Visibility will be set to Free",
+    "removeEventVisibilityPublicTitle": "Visibility will be set to Public",
     "removeVisibilityDefault": "Default",
     "removeCourseFreeDescription": "Everyone in your community will be able to open this course. You can re-add a reward later.",
+    "removeEventFreeDescription": "Everyone in your community will be able to see this event. Its price doesn't change. You can re-add a reward later.",
     "removeChangeVisibility": "Change visibility",
+    "recurringEditAppliesToAll": "Changes apply to all dates.",
+    "openEventEditorFailed": "Couldn't open the event editor. Please try again.",
     "partialSaveFailed": "{failed} of {total} rewards couldn't be saved. Please try again.",
     "removeAndOpenToAll": "Remove & open to all",
     "removeRewardConfirm": "Remove",
     "level1Description": "Starting level — everyone begins here.",
     "rewardCount": "{count} reward | {count} rewards",
     "removeReward": "Remove",
+    "status": {
+     "cancelled": "Event canceled",
+     "past": "Event completed",
+     "pastOn": "Event completed on {date}",
+     "noUpcomingDates": "No upcoming dates"
+    },
+    "eventLabel": {
+     "recurring": "Recurring",
+     "everyNDays": "Every {count} days",
+     "everyNWeeks": "Every {count} weeks",
+     "everyNMonths": "Every {count} months",
+     "everyNYears": "Every {count} years",
+     "endsOn": "Ends on {date}",
+     "endsAfter": "Ends after {count} time | Ends after {count} times",
+     "nextDate": "Next: {date}",
+     "firstDate": "First date: {date}"
+    },
     "noRewardsForLevel": "No rewards yet.",
     "rewardType": "Reward type",
     "course": "Course",
+    "event": "Event",
     "selectCourse": "Course",
+    "selectEvent": "Event",
     "selectCoursePlaceholder": "Select a course",
+    "selectEventPlaceholder": "Select an event",
     "noCandidates": "Everything of this type is already added here.",
     "custom": "Custom",
     "customTitleDuplicate": "A reward with this name already exists.",
@@ -4894,6 +4928,7 @@
   }
  },
  "creatorChecklist": {
+  "move": "Drag or use the arrow keys to move",
   "stepsProgress": "{completed} of {total} steps",
   "required": "Required",
   "subtitle": "Finish the essentials to launch your community.",
@@ -6455,24 +6490,17 @@
   "sidebar": {
    "sections": {
     "upcoming": "Upcoming",
-    "today": "Today",
     "past": "Past"
    },
    "dateDivider": {
     "today": "Today",
     "yesterday": "Yesterday",
-    "tomorrow": "Tomorrow",
-    "done": "Completed",
-    "pending": "Pending"
+    "tomorrow": "Tomorrow"
    }
   },
   "past": {
    "empty": "No past appointments.",
    "emptyDescription": "Completed and past appointments will appear here."
-  },
-  "today": {
-   "empty": "No appointments today",
-   "emptyDescription": "Appointments scheduled for today will appear here."
   },
   "calendar": {
    "title": "Calendar",
