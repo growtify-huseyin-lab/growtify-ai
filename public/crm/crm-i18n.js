@@ -915,7 +915,14 @@
   /* Para biçimi: GHL tutarları İngilizce biçimde yazıyor ("TL2,546.00", grafik ekseninde "TL0.2") → Türkçe biçim
    * ("2.546,00 TL", "0,2 TL"). Yalnız "TL" ile hemen arkasından gelen sayı (GHL'in para biçimi); "TL9.999" gibi zaten
    * Türkçe binlik ayraçlı tutarın yalnız birimi sona alınır. */
-  var MONEY_RE = /(^|[\s(])(-?)TL ?(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?=$|[\s),])/g;
+  var MONEY_RE = /(^|[\s(])(-?)TL ?(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)([KMB]?)(?=$|[\s),])/g;
+  // Yeni hesaplarda GHL "₺" simgesi kullanıyor: simge başta kalır, yalnız ayraçlar değişir ("₺4,549.00" → "₺4.549,00").
+  // Kısaltma da Türkçe: "₺3.93K" → "₺3,93 B" (bin), M → Mn, B → Mr.
+  var LIRA_RE = /(^|[\s(])(-?)₺ ?(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)([KMB]?)(?=$|[\s),])/g;
+  var SHORT_TR = { K: " B", M: " Mn", B: " Mr" };
+  function trAmount(num, unit) {
+    return unit ? num.replace(/,/g, "").replace(".", ",") + SHORT_TR[unit] : trNum(num);
+  }
   function trNum(num) {
     var m = num.match(/^(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?$/);
     if (!m) return num;
@@ -926,8 +933,13 @@
   var PCT_RE = /(^|[\s(+-])(\d+(?:\.\d+)?)%(?=$|[\s),;:]|\.(?!\d))/g;
   function fixMoney(s) {
     if (s.indexOf("TL") !== -1)
-      s = s.replace(MONEY_RE, function (x, pre, sign, num) {
-        return pre + sign + trNum(num) + " TL";
+      s = s.replace(MONEY_RE, function (x, pre, sign, num, unit) {
+        return pre + sign + trAmount(num, unit) + " TL";
+      });
+    if (s.indexOf("₺") !== -1)
+      s = s.replace(LIRA_RE, function (x, pre, sign, num, unit) {
+        if (/^0,/.test(num)) return x; // "₺0,125": zaten Türkçe ondalık
+        return pre + sign + "₺" + trAmount(num, unit);
       });
     if (s.indexOf("%") !== -1)
       s = s.replace(PCT_RE, function (x, pre, num) {
