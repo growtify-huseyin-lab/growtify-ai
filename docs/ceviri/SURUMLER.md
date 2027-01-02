@@ -21,10 +21,10 @@ bu dosyanın o anki özetidir.
 
 | Bileşen | Nerede | Güncel sürüm | Durum |
 |---|---|---|---|
-| Öğrenci paneli | panel.growtify.ai (GHL Client Portal) | **2.7.0** | Yayında |
+| Öğrenci paneli | panel.growtify.ai (GHL Client Portal) | **2.8.0** | Yayında |
 | Ödeme sayfası | odeme.growtify.app (GHL ödeme linki) | **1.2.0** | Yayında (2026-11-02, Worker 9c3284d1) |
 | Program satın alma sayfası | panel.growtify.ai/courses/offers/* | **1.1.0** | Yayında |
-| CRM | Growtify.app CRM (admin.growtify.app) | **1.29.1** | Yayında — varsayılan Türkçe (Harrington Housing ve Rentser İngilizce) |
+| CRM | Growtify.app CRM (admin.growtify.app) | **1.30.0** | Yayında — varsayılan Türkçe (Harrington Housing ve Rentser İngilizce) |
 | CRM iframe ekranları: takvim ayarları, İşletme Profili, E-posta Hizmetleri, Otomasyon, E-postalar, Satış Ortaklığı, Sohbet Sağlayıcıları | crm-takvim / crm-ayarlar / crm-eposta / crm-otomasyon / crm-epostalar / crm-ortaklik / crm-sohbet .growtify.app (workers/crm-frames) | **1.4.3** | Yayında |
 | Yapay Zeka Stüdyosu | crm-studyo.growtify.app (leadgen-vibe-ai-builder) | **1.6.0** | Yayında |
 | Form / Anket / Test oluşturucu | crm-formlar.growtify.app (leadgen-apps-form-survey-builder) | **1.6.3** | Yayında |
@@ -36,6 +36,14 @@ bu dosyanın o anki özetidir.
 ## Değişiklik kaydı
 
 ### CRM (Growtify.app CRM)
+- **1.30.0** — 2027-01-02 — GHL güncellemesi (2026-12-25…2027-01-02, bekçi #282). Gömülü ekranlar 80 metin (iş akışı 71:
+  tetikleyici kaydetme uyarıları, gelen webhook doğrulaması; stüdyo 7, takvim 2). Ana ekran: 7.904 yeni + 49 değişen anahtar,
+  4.977 benzersiz metin yeni çevrildi. Başlıca: **yeni "Alt hesap oluştur" penceresi** (`locationsApp.createSubAccountV2`) ve alt
+  hesap yönetimi, hesap şablonları, güvenlik merkezi, yeniden satış + WhatsApp denemesi, WordPress taşıma sihirbazı, Yapay Zekaya
+  Sor başlangıç ekranı, Yıl Özeti, bildirim ayarları, uygulama uzmanları. Pencerede sunucudan gelen içerik adları → sayfa sözlüğü
+  `/sub-accounts` (Panolar, Yapay Zeka Stüdyosu…). Doğrulama 0 hata. Ajansın platforma ödeme yaptığı faturalandırma ekranları,
+  HIPAA belgesi ve platform ortaklık paneli bilerek İngilizce (yalnız ajans sahibi görür). Tarama 272 sayfanın yaklaşık 155'inde
+  kesildi (Chrome belleği); kalan sayfalar ikinci turda.
 - **1.29.1** — 2027-01-02 — İş akışı tuvalindeki özetler Türkçe. Uygulama bu cümleleri kodda İngilizce parçalardan kuruyor,
   katalogda yok: tetikleyici özeti (`Tag Added includes "x"` → `Eklenen etiket: "x"`), koşul özeti (`If "Tags" … and if …` →
   `Eğer "Etiketler" … ve …`), "None" dalı ve açıklaması, süre birimleri, VE/VEYA. `frames.json` → `wf.text` (10 metin) + yeni
@@ -512,6 +520,8 @@ bu dosyanın o anki özetidir.
   hatırlanır). CEO'nun CRM sekmesinde dosya yükleme yöntemiyle doğrulandı; yayında değil.
 
 ### Öğrenci paneli (panel.growtify.ai)
+- **2.8.0** — 2027-01-02 — GHL güncellemesi (bekçi #283): 29 yeni metin — etkinlik ödülleri, etkinlik kilit türleri, içerik
+  üretici kontrol listesi. Katalog 5.905/5.905 Türkçe.
 - **2.7.0** — 2026-12-25 — GHL güncellemesi (bekçi #279): 107 yeni metin — topluluk kurulum listesi, abonelik planı üyeleri,
   sıralı kilit ipucu. Katalog 5.881/5.881 Türkçe.
 - **2.6.0** — 2026-12-21 — GHL güncellemesi: 309 yeni + 6 değişen metin (grup ayarlarında **Keşfet ve Büyüme** + GoKollab

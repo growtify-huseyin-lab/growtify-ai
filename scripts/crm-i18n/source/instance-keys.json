@@ -159,7 +159,13 @@
   "calendarRentalsApp",
   "estimatesApp",
   "contactsHighriseApp",
-  "calendarServicesApp"
+  "calendarServicesApp",
+  "locationsApp",
+  "implementationExpertsMfaApp",
+  "snapshotsApp",
+  "securitySettingsApp",
+  "notificationApp",
+  "locationSettingApp"
  ],
  "conv-a": [
   "yes",
@@ -1804,7 +1810,9 @@
   "supportTickets",
   "app",
   "appDetail",
-  "developerProfileModal"
+  "developerProfileModal",
+  "customPage",
+  "customPageRemote"
  ],
  "pay-a": [
   "app",
@@ -5761,7 +5769,8 @@
  "msettings": [
   "common",
   "nav",
-  "settings"
+  "settings",
+  "healthCheckPortal"
  ],
  "memb": [
   "analytics",
