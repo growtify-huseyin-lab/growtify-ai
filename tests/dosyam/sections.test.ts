@@ -73,3 +73,22 @@ test("seçenek adı: kayıtlı değer aynı kalır, öğrenci adı görür; her 
     for (const f of s.alanlar)
       if (f.secenek_adlari) assert.deepEqual(Object.keys(f.secenek_adlari).sort(), [...(f.secenekler ?? [])].sort());
 });
+
+test("türetilen satır: 'İlk açığım' cevabı dört işten birini verir, öğrenciye sorulmaz", () => {
+  const g6b = getSection("G6B")!;
+  const beklenen: Record<string, string> = {
+    "ben geç döndüm": "satış",
+    "fiyattan sonra sustu": "satış",
+    "ne sunduğumu anlamadı": "iş geliştirme",
+    "bir kez geldi, bir daha gelmedi": "operasyon",
+    "bana yazan çok az": "pazarlama",
+  };
+  for (const [cevap, is] of Object.entries(beklenen)) {
+    const metin = renderSection(g6b, cleanData(g6b, { ilk_acik: cevap }));
+    assert.equal(metin, `İlk açığım: ${cevap}\nİlk bakacağım iş: ${is}`);
+  }
+  assert.doesNotMatch(renderSection(g6b, cleanData(g6b, { takip_kurali: "K" })), /İlk bakacağım iş/);
+  for (const s of loadSections())
+    for (const f of s.alanlar)
+      if (f.turev) assert.deepEqual(Object.keys(f.turev.degerler).sort(), [...(f.secenekler ?? [])].sort());
+});

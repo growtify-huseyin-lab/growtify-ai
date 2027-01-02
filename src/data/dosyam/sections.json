@@ -4588,6 +4588,16 @@
      "bir kez geldi, bir daha gelmedi",
      "bana yazan çok az"
     ],
+    "turev": {
+     "etiket": "İlk bakacağım iş",
+     "degerler": {
+      "ben geç döndüm": "satış",
+      "ne sunduğumu anlamadı": "iş geliştirme",
+      "fiyattan sonra sustu": "satış",
+      "bir kez geldi, bir daha gelmedi": "operasyon",
+      "bana yazan çok az": "pazarlama"
+     }
+    },
     "zorunlu": true
    },
    {

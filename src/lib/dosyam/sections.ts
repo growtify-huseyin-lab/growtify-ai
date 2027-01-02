@@ -19,6 +19,7 @@ export interface FieldDef {
   adet_max?: number;
   secenekler?: string[];
   secenek_adlari?: Record<string, string>; // kayıtlı değer → ekranda görünen ad (değer aynı kalır)
+  turev?: { etiket: string; degerler: Record<string, string> }; // seçimden türeyen ek satır: öğrenciye sorulmaz, derlenen metinde görünür
   coklu?: boolean;
   sutunlar?: FieldDef[];
   satirlar?: string[];
@@ -190,7 +191,9 @@ export function renderSection(s: SectionDef, data: Clean, only?: string[]): stri
     .filter((f) => (!only || only.includes(f.anahtar)) && data[f.anahtar] !== undefined)
     .map((f) => {
       const body = render(f, data[f.anahtar]);
-      return body.includes("\n") ? `${f.etiket}:\n${body}` : `${f.etiket}: ${body}`;
+      const satir = body.includes("\n") ? `${f.etiket}:\n${body}` : `${f.etiket}: ${body}`;
+      const turev = f.turev?.degerler[String(data[f.anahtar])];
+      return turev ? `${satir}\n${f.turev!.etiket}: ${turev}` : satir;
     })
     .join("\n");
 }
