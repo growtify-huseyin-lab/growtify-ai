@@ -20,8 +20,113 @@
   "proxy": "https://crm-otomasyon.growtify.app",
   "screens": "Otomasyon > İş Akışları (liste, kurucu, günlükler, ayarlar)",
   "text": {
-   "Build Using AI": "Yapay Zekayla Oluştur"
-  }
+   "Build Using AI": "Yapay Zekayla Oluştur",
+   "None": "Hiçbiri",
+   "When none of the conditions are met": "Koşulların hiçbiri sağlanmadığında",
+   "minutes": "dakika",
+   "hours": "saat",
+   "days": "gün",
+   "weeks": "hafta",
+   "months": "ay",
+   "AND": "VE",
+   "OR": "VEYA",
+   "Build your own": "Kendin oluştur"
+  },
+  "_rules_note": "Tuvaldeki tetikleyici ve koşul özetleri (uygulama İngilizce kelimeleri kodda birleştiriyor: get-trigger-description, WorkflowTreeV2). Yalnız bu çerçevede; değer tırnak ya da köşeli ayraçla başlamalı. Yükleyici bir kuraldan sonra en çok bir kural daha uygular.",
+  "rules": [
+   [
+    "^Tag Added includes ((?:\"|\\[).*)$",
+    "Eklenen etiket: $1"
+   ],
+   [
+    "^Tag Removed includes ((?:\"|\\[).*)$",
+    "Kaldırılan etiket: $1"
+   ],
+   [
+    "^If (\".+?) (?:and|AND|ve|VE) if (\".+?) (?:and|AND|ve|VE) if (\".+)$",
+    "Eğer $1 ve $2 ve $3"
+   ],
+   [
+    "^If (\".+?) (?:or|OR|veya|VEYA) if (\".+?) (?:or|OR|veya|VEYA) if (\".+)$",
+    "Eğer $1 veya $2 veya $3"
+   ],
+   [
+    "^If (\".+?) (?:and|AND|ve|VE) if (\".+)$",
+    "Eğer $1 ve $2"
+   ],
+   [
+    "^If (\".+?) (?:or|OR|veya|VEYA) if (\".+)$",
+    "Eğer $1 veya $2"
+   ],
+   [
+    "^If (\".+)$",
+    "Eğer $1"
+   ],
+   [
+    "^Eğer \"Tags\" (.+?) (ve|veya) \"Tags\" (.+?) (ve|veya) \"Tags\" (.+)$",
+    "Eğer \"Etiketler\" $1 $2 \"Etiketler\" $3 $4 \"Etiketler\" $5"
+   ],
+   [
+    "^Eğer \"Tags\" (.+?) (ve|veya) \"Tags\" (.+)$",
+    "Eğer \"Etiketler\" $1 $2 \"Etiketler\" $3"
+   ],
+   [
+    "^Eğer \"Tags\" (.+)$",
+    "Eğer \"Etiketler\" $1"
+   ],
+   [
+    "^(.{1,60}?) (?:is|equals) ((?:\"|\\[).*)$",
+    "$1: $2"
+   ],
+   [
+    "^(.{1,60}?) is not ((?:\"|\\[).*)$",
+    "$1 şu değil: $2"
+   ],
+   [
+    "^(.{1,60}?) (?:includes|contains) ((?:\"|\\[).*)$",
+    "$1 şunu içerir: $2"
+   ],
+   [
+    "^(.{1,60}?) does not (?:include|contain) ((?:\"|\\[).*)$",
+    "$1 şunu içermez: $2"
+   ],
+   [
+    "^(.{1,60}?) (?:is any of|is in) ((?:\"|\\[).*)$",
+    "$1 şunlardan biri: $2"
+   ],
+   [
+    "^(.{1,60}?) (?:is none of|is not in) ((?:\"|\\[).*)$",
+    "$1 şunlardan hiçbiri değil: $2"
+   ],
+   [
+    "^(.{1,60}?) contains any of ((?:\"|\\[).*)$",
+    "$1 şunlardan birini içerir: $2"
+   ],
+   [
+    "^(.{1,60}?) contains none of ((?:\"|\\[).*)$",
+    "$1 şunların hiçbirini içermez: $2"
+   ],
+   [
+    "^(.{1,60}?) has changed to ((?:\"|\\[).*)$",
+    "$1 şuna değişti: $2"
+   ],
+   [
+    "^Event: ((?:\"|\\[).*)$",
+    "Olay: $1"
+   ],
+   [
+    "^In pipeline: ((?:\"|\\[).*)$",
+    "Süreç: $1"
+   ],
+   [
+    "^Pipeline stage: ((?:\"|\\[).*)$",
+    "Süreç aşaması: $1"
+   ],
+   [
+    "^Appointment status: ((?:\"|\\[).*)$",
+    "Randevu durumu: $1"
+   ]
+  ]
  },
  "email": {
   "origin": "https://email-home-prod.leadconnectorhq.com",

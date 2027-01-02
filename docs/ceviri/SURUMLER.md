@@ -24,7 +24,7 @@ bu dosyanın o anki özetidir.
 | Öğrenci paneli | panel.growtify.ai (GHL Client Portal) | **2.7.0** | Yayında |
 | Ödeme sayfası | odeme.growtify.app (GHL ödeme linki) | **1.2.0** | Yayında (2026-11-02, Worker 9c3284d1) |
 | Program satın alma sayfası | panel.growtify.ai/courses/offers/* | **1.1.0** | Yayında |
-| CRM | Growtify.app CRM (admin.growtify.app) | **1.29.0** | Yayında — varsayılan Türkçe (Harrington Housing ve Rentser İngilizce) |
+| CRM | Growtify.app CRM (admin.growtify.app) | **1.29.1** | Yayında — varsayılan Türkçe (Harrington Housing ve Rentser İngilizce) |
 | CRM iframe ekranları: takvim ayarları, İşletme Profili, E-posta Hizmetleri, Otomasyon, E-postalar, Satış Ortaklığı, Sohbet Sağlayıcıları | crm-takvim / crm-ayarlar / crm-eposta / crm-otomasyon / crm-epostalar / crm-ortaklik / crm-sohbet .growtify.app (workers/crm-frames) | **1.4.3** | Yayında |
 | Yapay Zeka Stüdyosu | crm-studyo.growtify.app (leadgen-vibe-ai-builder) | **1.6.0** | Yayında |
 | Form / Anket / Test oluşturucu | crm-formlar.growtify.app (leadgen-apps-form-survey-builder) | **1.6.3** | Yayında |
@@ -36,6 +36,10 @@ bu dosyanın o anki özetidir.
 ## Değişiklik kaydı
 
 ### CRM (Growtify.app CRM)
+- **1.29.1** — 2027-01-02 — İş akışı tuvalindeki özetler Türkçe. Uygulama bu cümleleri kodda İngilizce parçalardan kuruyor,
+  katalogda yok: tetikleyici özeti (`Tag Added includes "x"` → `Eklenen etiket: "x"`), koşul özeti (`If "Tags" … and if …` →
+  `Eğer "Etiketler" … ve …`), "None" dalı ve açıklaması, süre birimleri, VE/VEYA. `frames.json` → `wf.text` (10 metin) + yeni
+  çerçeveye özel kalıp alanı `wf.rules` (23 kalıp; genel kalıplardan önce denenir, yalnız o çerçevede). Katalog değişmedi.
 - **1.29.0** — 2026-12-25 — GHL güncellemesi (2026-12-21…25, bekçi #280). Gömülü ekranlar 91 metin (e-posta oluşturucu 42:
   marka bazlı sistem e-postaları; iş akışı 27: paralel kollar, tarihten önce/sonra; sayfa oluşturucu 8, stüdyo 8, e-posta
   hizmetleri 4, üyelik 2). Ana ekran (178 sayfa): 11.281 yeni + 200 değişen anahtar; 6.568 benzersiz metin yeni çevrildi:
