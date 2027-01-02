@@ -10,7 +10,7 @@
   modul: Büyüme Döngüm
   tekrar: haftalik
   satir_birimi: hafta
-  ilk_satir: "Son 30 gün, geriye dönük (W.1); bilinmeyen hücre: tahmin + ? işareti"
+  ilk_satir: "Son 30 gün, geriye dönük; bilinmeyen hücre: tahmin + ? işareti"
   alanlar:
     # W.1 temel sütunları (8)
     - {anahtar: hafta_baslangici, soru: "Bu satır hangi haftanın?", aciklama: "Haftanın ilk gününü seç; ilk satır son otuz günü geriye dönük anlatır.", etiket: "Hafta", tur: tarih, zorunlu: true, not: "satır anahtarı; sütun sayısına dahil değil"}

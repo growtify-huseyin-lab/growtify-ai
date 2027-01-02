@@ -43,7 +43,7 @@ function Field({ f, value, onChange, disabled, max }: { f: FieldDef; value: Val;
             {opts.map((o) => (
               <label key={o} className="flex items-start gap-2 text-sm">
                 <input type="checkbox" disabled={disabled} checked={cur.includes(o)} onChange={(e) => onChange(e.target.checked ? [...cur, o] : cur.filter((x) => x !== o))} />
-                {o}
+                {f.secenek_adlari?.[o] ?? o}
               </label>
             ))}
           </div>
@@ -54,7 +54,7 @@ function Field({ f, value, onChange, disabled, max }: { f: FieldDef; value: Val;
           <option value="">Seç…</option>
           {opts.map((o) => (
             <option key={o} value={o}>
-              {o}
+              {f.secenek_adlari?.[o] ?? o}
             </option>
           ))}
         </select>
@@ -97,7 +97,7 @@ function Field({ f, value, onChange, disabled, max }: { f: FieldDef; value: Val;
                 <div key={c.anahtar}>
                   <dt className="font-medium text-[#232323] dark:text-slate-200">
                     {c.etiket}
-                    {c.soru ? ` · ${c.soru}` : ""}
+                    {c.soru && c.soru.replace(/\?$/, "") !== c.etiket ? ` · ${c.soru}` : ""}
                   </dt>
                   <dd className="text-gray-600 dark:text-slate-400">{c.aciklama}</dd>
                 </div>
@@ -146,7 +146,7 @@ function tekMetin(baslik: string, fields: FieldDef[], refs: Record<string, strin
         .map((x) => `- ${x}`)
         .join("\n");
     }
-    return v === undefined || v === null ? "" : String(v);
+    return v === undefined || v === null ? "" : (f.secenek_adlari?.[String(v)] ?? String(v));
   };
   const parcalar = fields.map((f) => [f.etiket, deger(f).trim()] as const).filter(([, v]) => v);
   return [`# ${baslik}`, ...parcalar.map(([e, v]) => `## ${e}\n${v}`)].join("\n\n");

@@ -18,6 +18,8 @@ export interface FieldDef {
   adet_min?: number;
   adet_max?: number;
   secenekler?: string[];
+  secenek_adlari?: Record<string, string>; // kayıtlı değer → ekranda görünen ad (değer aynı kalır)
+  turev?: { etiket: string; degerler: Record<string, string> }; // seçimden türeyen ek satır: öğrenciye sorulmaz, derlenen metinde görünür
   coklu?: boolean;
   sutunlar?: FieldDef[];
   satirlar?: string[];
@@ -179,9 +181,9 @@ function render(f: FieldDef, v: unknown): string {
         })
         .join("\n");
     }
-    return v.map((x, i) => `${i + 1}. ${String(x)}`).join("\n");
+    return v.map((x, i) => `${i + 1}. ${f.secenek_adlari?.[String(x)] ?? String(x)}`).join("\n");
   }
-  return String(v);
+  return f.secenek_adlari?.[String(v)] ?? String(v);
 }
 
 export function renderSection(s: SectionDef, data: Clean, only?: string[]): string {
@@ -189,7 +191,9 @@ export function renderSection(s: SectionDef, data: Clean, only?: string[]): stri
     .filter((f) => (!only || only.includes(f.anahtar)) && data[f.anahtar] !== undefined)
     .map((f) => {
       const body = render(f, data[f.anahtar]);
-      return body.includes("\n") ? `${f.etiket}:\n${body}` : `${f.etiket}: ${body}`;
+      const satir = body.includes("\n") ? `${f.etiket}:\n${body}` : `${f.etiket}: ${body}`;
+      const turev = f.turev?.degerler[String(data[f.anahtar])];
+      return turev ? `${satir}\n${f.turev!.etiket}: ${turev}` : satir;
     })
     .join("\n");
 }

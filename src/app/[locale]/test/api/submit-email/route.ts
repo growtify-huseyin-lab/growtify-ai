@@ -17,7 +17,6 @@ import {
   createQuizOpportunity,
   createQuizCoupon,
 } from "../../lib/ghl-client";
-import { buildGhlCustomFields, buildGhlTags } from "../../lib/ghl-mapping";
 import { generateQuizPdf, getPdfFilename } from "../../lib/pdf-generate";
 import { computeResults, pickDiscount } from "../../lib/scoring";
 
@@ -51,22 +50,12 @@ export async function POST(request: Request) {
     state = { ...state, ...results };
   }
 
-  console.log(
-    "[quiz/submit-email] outgoing →",
-    JSON.stringify({
-      email: state.email,
-      firstName: state.firstName,
-      tags: buildGhlTags(state),
-      customFields: buildGhlCustomFields(state),
-    }, null, 2),
-  );
-
   // ========== FAST PATH (blocking — ~3s) ==========
 
   // 1. Upsert contact
   const upsertResult = await upsertQuizContact(state, locale);
   if (!upsertResult.ok) {
-    console.error("[quiz/submit-email] GHL upsert failed:", upsertResult);
+    console.error("[quiz/submit-email] GHL upsert failed:", upsertResult.statusCode);
     return Response.json(
       { ok: false, error: upsertResult.error, statusCode: upsertResult.statusCode },
       { status: 200 },
@@ -133,7 +122,7 @@ async function backgroundPdfFlow(
     const locale = (state as { locale?: string }).locale === "en" ? "en" : "tr";
     const pdfBuffer = await generateQuizPdf(state, couponCode, locale, couponExpiresAt);
     const filename = getPdfFilename(state.firstName);
-    console.log(`[quiz/bg] PDF generated — ${filename} (${pdfBuffer.length} bytes)`);
+    console.log(`[quiz/bg] PDF generated (${pdfBuffer.length} bytes)`);
 
     const uploadResult = await uploadPdfToContact(contactId, pdfBuffer, filename);
     if (!uploadResult.ok) {
@@ -142,7 +131,7 @@ async function backgroundPdfFlow(
     }
 
     const pdfUrl = uploadResult.urls?.[0];
-    console.log(`[quiz/bg] PDF uploaded — url=${pdfUrl}`);
+    console.log(`[quiz/bg] PDF uploaded ok=${Boolean(pdfUrl)}`);
 
     if (pdfUrl) {
       // Save PDF URL + note immediately

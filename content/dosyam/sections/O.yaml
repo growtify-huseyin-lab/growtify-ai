@@ -10,11 +10,11 @@
   modul: Beyin Dosyası
   tekrar: tek_sefer
   alanlar:
-    - {anahtar: bir_numarali_surec, soru: "Yapay zekâya ilk taşıyacağın, sana en çok zaman kaybettiren iş hangisi?", aciklama: "G aşamasındaki fırsat haritanda bir numaraya koyduğun işi yaz.", ornek: "Her danışana haftalık beslenme planını sıfırdan yazmak.", etiket: "1 numaralı süreç", olcu: "G › fırsat haritası (\"en çok zamanımı yiyen iş\")", tur: kisa_metin, zorunlu: true, kaynak_alanlar: [G5.baslangic_noktasi]}
-    - {anahtar: cekirdek_ve_ses, aciklama: "Kimlik Çekirdeğin ve ses notun buraya Rota Dosyandan gelir; yeniden yazmana gerek yok.", etiket: "Kimlik çekirdeğim + ses notum", olcu: "R.2", tur: referans, kaynak_alanlar: [R2], zorunlu: true, not: "öğrenci yazmaz; R2'den gösterilir"}
-    - {anahtar: teklif_tek_cumle, soru: "Teklifini tek cümleyle nasıl söylersin?", aciklama: "Teklif Kartı'ndaki sözünü tek cümleye indir.", ornek: "Kendi sofranda, yasaksız ve adım adım kalıcı bir düzen kuruyoruz.", etiket: "Teklifim (tek cümle)", olcu: "R.3", tur: kisa_metin, kaynak_alanlar: [R3.soz], zorunlu: true}
-    - {anahtar: en_iyi_isler_nerede, soru: "En iyi üç beş işin şu an nerede duruyor?", aciklama: "Örnek olarak kullanacağın en iyi işlerinin klasörünü, dosyasını ya da mesaj geçmişini yaz; isim ve kişisel bilgi yazma.", ornek: "Bilgisayarda 'iyi planlar' klasörü", etiket: "En iyi 3–5 işim nerede duruyor", olcu: "(klasör, dosya, mesaj geçmişi) — O.2'de lazım olacak", tur: kisa_metin, zorunlu: true, not: kimliksiz}
-  tek_olcut: {soru: "O aşaması boyunca kaç parça çalışır hale geldi?", aciklama: "O.1'den O.4'e kadar her dersin sonunda çalışan bir parça olur; kaç tanesinin bittiğini say.", etiket: "Tek ölçütüm", olcu: "O boyunca kaç parça \"çalışır\" hale geldi (O.1–O.4 teslimleri)", tur: sayi, sonradan_doldurulur: true, not: "araç O1–O4 onaylarından otomatik sayabilir"}
+    - {anahtar: bir_numarali_surec, soru: "Yapay zekâya ilk taşıyacağın, sana en çok zaman kaybettiren iş hangisi?", aciklama: "G aşamasındaki fırsat haritanda bir numaraya koyduğun işi yaz.", ornek: "Her danışana haftalık beslenme planını sıfırdan yazmak.", etiket: "1 numaralı süreç", olcu: "Fırsat Haritandan: başlangıç için seçtiğin iş", tur: kisa_metin, zorunlu: true, kaynak_alanlar: [G5.baslangic_noktasi]}
+    - {anahtar: cekirdek_ve_ses, aciklama: "Kimlik Çekirdeğin ve ses notun buraya Rota Dosyandan gelir; yeniden yazmana gerek yok.", etiket: "Kimlik çekirdeğim + ses notum", olcu: "Kimlik Çekirdeğinden ve ses notundan", tur: referans, kaynak_alanlar: [R2], zorunlu: true, not: "öğrenci yazmaz; R2'den gösterilir"}
+    - {anahtar: teklif_tek_cumle, soru: "Teklifini tek cümleyle nasıl söylersin?", aciklama: "Teklif Kartı'ndaki sözünü tek cümleye indir.", ornek: "Kendi sofranda, yasaksız ve adım adım kalıcı bir düzen kuruyoruz.", etiket: "Teklifim (tek cümle)", olcu: "Teklif kartından", tur: kisa_metin, kaynak_alanlar: [R3.soz], zorunlu: true}
+    - {anahtar: en_iyi_isler_nerede, soru: "En iyi üç beş işin şu an nerede duruyor?", aciklama: "Örnek olarak kullanacağın en iyi işlerinin klasörünü, dosyasını ya da mesaj geçmişini yaz; isim ve kişisel bilgi yazma.", ornek: "Bilgisayarda 'iyi planlar' klasörü", etiket: "En iyi 3–5 işim nerede duruyor", olcu: "klasör, dosya ya da mesaj geçmişi; beyin dosyanı hazırlarken lazım olacak", tur: kisa_metin, zorunlu: true, not: kimliksiz}
+  tek_olcut: {soru: "O aşaması boyunca kaç parça çalışır hale geldi?", aciklama: "Bu modülde her dersin sonunda çalışan bir parça olur; kaç tanesinin bittiğini say.", etiket: "Tek ölçütüm", olcu: "bu modül boyunca çalışır hale gelen parça sayısı", tur: sayi, sonradan_doldurulur: true, not: "araç O1–O4 onaylarından otomatik sayabilir"}
   bagimli: [R2, R3]
   ghl:
     - {alan_adi: "GAI - O0 Baslangic Karti", tur: buyuk_metin, not: "öneri"}
@@ -29,12 +29,12 @@
   modul: Beyin Dosyası
   tekrar: tek_sefer
   alanlar:
-    - {anahtar: surec, soru: "Yapay zekâya taşıyacağın tek süreç hangisi?", aciklama: "Fırsat haritandaki en çok zaman yiyen ya da tekrar eden ve zanaat gerektirmeyen bir işi yaz; birden fazla süreç seçme.", ornek: "Danışan görüşmesinden sonra haftalık planı yazmak.", etiket: "Taşıyacağım tek süreç", olcu: "fırsat haritasındaki \"en çok zamanımı yiyen iş\" ya da \"tekrar eden ve zanaat gerektirmeyen\" iş", tur: kisa_metin, zorunlu: true}
+    - {anahtar: surec, soru: "Yapay zekâya taşıyacağın tek süreç hangisi?", aciklama: "Fırsat Haritandaki en çok saatini alan ya da tekrar eden ve zanaat gerektirmeyen bir işi yaz; birden fazla süreç seçme.", ornek: "Danışan görüşmesinden sonra haftalık planı yazmak.", etiket: "Taşıyacağım tek süreç", olcu: "tek bir süreç", tur: kisa_metin, zorunlu: true}
     - {anahtar: neden, soru: "Neden bu süreci seçtin?", aciklama: "Tek cümleyle nedenini yaz.", ornek: "Her hafta aynı işi tekrar ediyorum ve en çok vaktimi bu alıyor.", etiket: "Neden o", olcu: "tek cümle", tur: kisa_metin, zorunlu: true}
     - {anahtar: dakika_sefer, soru: "Bu iş bir seferde kaç dakika sürüyor?", aciklama: "Bugün elle yaptığında bir seferde geçen süreyi dakika olarak yaz.", etiket: "Bir seferde kaç dakika", tur: sayi, zorunlu: true}
     - {anahtar: haftada_kac, soru: "Bu işi haftada kaç kez yapıyorsun?", aciklama: "Haftalık tekrar sayısını yaz.", etiket: "Haftada kaç kez", tur: sayi, zorunlu: true}
-    - {anahtar: haftalik_toplam, aciklama: "Bir seferlik süre ile haftalık tekrar sayısının çarpımı; kendiliğinden hesaplanır.", etiket: "Haftalık toplam (dakika)", olcu: "O.4'teki \"eskiden X → şimdi Y\" ölçümünün başlangıç değeri", tur: sayi, hesaplanan: "dakika_sefer * haftada_kac"}
-  tek_olcut: {soru: "Bu süreç sana haftada toplam kaç dakikaya mal oluyor?", aciklama: "Bir seferlik süreyle haftalık tekrar sayısının çarpımı; O.4'te yeniden ölçeceksin.", etiket: "Tek ölçütüm", olcu: "Bu sürecin haftalık süresi (O.4'te tekrar ölçülür)", tur: sayi, sonradan_doldurulur: false, not: "haftalik_toplam ile aynı değer; O.4'te yeniden ölçülür"}
+    - {anahtar: haftalik_toplam, aciklama: "Bir seferlik süre ile haftalık tekrar sayısının çarpımı; kendiliğinden hesaplanır.", etiket: "Haftalık toplam (dakika)", olcu: "ileride \"eskiden ne kadardı, şimdi ne kadar?\" diye karşılaştıracağın başlangıç rakamı", tur: sayi, hesaplanan: "dakika_sefer * haftada_kac"}
+  tek_olcut: {soru: "Bu süreç sana haftada toplam kaç dakikaya mal oluyor?", aciklama: "Bir seferlik süreyle haftalık tekrar sayısının çarpımı; modülün sonunda yeniden ölçeceksin.", etiket: "Tek ölçütüm", olcu: "haftada kaç dakika", tur: sayi, sonradan_doldurulur: false, not: "haftalik_toplam ile aynı değer; O.4'te yeniden ölçülür"}
   bagimli: [O0]
   ghl:
     - {alan_adi: "GAI - O1 Ilk Surec", tur: buyuk_metin, not: "öneri"}
@@ -78,7 +78,7 @@
   modul: Beyin Dosyası
   tekrar: tek_sefer
   alanlar:
-    - {anahtar: surec, aciklama: "O.1'de seçtiğin süreç buraya gelir.", etiket: "Süreç", olcu: "(O.1'de seçtiğin)", tur: referans, kaynak_alanlar: [O1.surec]}
+    - {anahtar: surec, aciklama: "Önceki derste seçtiğin süreç buraya gelir.", etiket: "Süreç", olcu: "tek bir süreç", tur: referans, kaynak_alanlar: [O1.surec]}
     - {anahtar: tetikleyici, soru: "Bu süreci ne başlatıyor?", aciklama: "Sürecin ne olduğunda başladığını tek cümleyle yaz.", ornek: "Danışan görüşmesi bittiğinde.", etiket: "Tetikleyici", olcu: "Süreci ne başlatır", tur: kisa_metin, zorunlu: true}
     - {anahtar: girdiler, soru: "Bu süreci her çalıştırdığında yapay zekâya ne vermen gerekiyor?", aciklama: "Gerekli bilgileri ve kişisel bilgileri nasıl çıkaracağını yaz.", ornek: "Kimliksiz görüşme notu · danışanın hedefi · bu haftanın değişikliği", etiket: "Girdiler", olcu: "Her seferinde ne vermem gerekir (kimliksizleştirme adımıyla)", tur: uzun_metin, zorunlu: true}
     - anahtar: adimlar
@@ -110,8 +110,8 @@
         - {anahtar: sure_dk, soru: "Bu çalıştırma kaç dakika sürdü?", aciklama: "Baştan sona geçen süreyi dakika olarak yaz.", etiket: "Süre", tur: sayi}
       zorunlu: true
       not: "Program sırasında 3 çalıştırma dolmayabilir (28 gün); kayıt sonradan tamamlanabilir olmalı."
-    - {anahtar: siradaki_adaylar, soru: "Sıradaki hangi üç süreci taşıyabilirsin?", aciklama: "Aynı yolla taşıyabileceğin üç süreç adayını yaz; isteğe bağlı.", ornek: "Ön görüşme özetini çıkarmak · sık sorulan sorulara cevap taslağı · haftalık paylaşım fikirleri", etiket: "Sıradaki 3 aday", olcu: "Dört kaynaktan (ders altı)", tur: liste, adet: 3, zorunlu: false}
-  tek_olcut: {soru: "Üçüncü çalıştırmada kaç düzeltme gerekti ve ne kadar sürdü?", aciklama: "Üçüncü çalıştırmanın düzeltme sayısını ve süresini O.1'deki başlangıçla kıyasla.", etiket: "Tek ölçütüm", olcu: "Üçüncü çalıştırmada düzeltme sayısı ve süre (O.1 başlangıç değeriyle kıyas)", tur: kisa_metin, sonradan_doldurulur: true}
+    - {anahtar: siradaki_adaylar, soru: "Sıradaki hangi üç süreci taşıyabilirsin?", aciklama: "Aynı yolla taşıyabileceğin üç süreç adayını yaz; isteğe bağlı.", ornek: "Ön görüşme özetini çıkarmak · sık sorulan sorulara cevap taslağı · haftalık paylaşım fikirleri", etiket: "Sıradaki 3 aday", olcu: "dersin altındaki dört kaynaktan", tur: liste, adet: 3, zorunlu: false}
+  tek_olcut: {soru: "Üçüncü çalıştırmada kaç düzeltme gerekti ve ne kadar sürdü?", aciklama: "Üçüncü çalıştırmanın düzeltme sayısını ve süresini seçtiğin sürecin ilk ölçümüyle karşılaştır.", etiket: "Tek ölçütüm", olcu: "düzeltme sayısı ve süre", tur: kisa_metin, sonradan_doldurulur: true}
   bagimli: [O1, O2]
   ghl:
     - {alan_adi: "GAI - O3 Yontem Dosyasi", tur: buyuk_metin, not: "öneri"}
@@ -132,7 +132,7 @@
     - {anahtar: kaydedilmis_sistem, soru: "Kaydettiğin üretim sistemi nelerden oluşuyor?", aciklama: "Talimatı, beyin dosyasını, yöntem dosyasını ve neden iyi olduklarıyla beş on örnek işi listele.", ornek: "Plan talimatı · beyin dosyam · haftalık plan yöntem dosyası · altı örnek plan", etiket: "Kaydedilmiş sistem", olcu: "Talimat + beyin dosyası + yöntem dosyası + 5–10 örnek iş (neden iyi)", tur: uzun_metin, zorunlu: true, kaynak_alanlar: [O2, O3]}
     - {anahtar: geri_besleme, soru: "Sistemi kaç tur düzelttin ve hangi kuralları ekledin?", aciklama: "Tur sayısını, eklediğin kuralları ve kısa bir sürüm notunu yaz.", ornek: "Üç tur · 'öğün atlatma önerme' kuralı eklendi · sürüm 3", etiket: "Geri besleme", olcu: "Kaç tur · hangi kuralları ekledim · sürüm notu", tur: uzun_metin, zorunlu: true}
     - {anahtar: olcum, soru: "Bu iş eskiden kaç dakika sürüyordu, şimdi kaç dakika sürüyor?", aciklama: "Kendi ölçümünü yaz: eskiden ve şimdi kaç dakika, haftada kaç kez, ayda kaç saat kazanıyorsun.", etiket: "Ölçüm", olcu: "Eskiden __ dk → şimdi __ dk · haftada __ kez · ayda __ saat (kendi ölçümüm)", tur: kisa_metin, zorunlu: true, not: "alt alanlar sayı olabilir: eskiden_dk, simdi_dk, haftada_kac, ayda_saat (hesaplanan)"}
-    - {anahtar: ilk_asistan_adayi, soru: "Bu beyin müşteriye dokunsaydı ilk nerede çalışırdı?", aciklama: "Tek paragrafta, müşteriyle konuşan bir asistanın bu bilgiyle ilk hangi işi yapabileceğini yaz.", ornek: "Görüşmeler arasında danışanların sık sorduğu beslenme sorularına ilk cevabı verirdi; sağlıkla ilgili sorularda beni çağırırdı.", etiket: "İlk asistan adayı", olcu: "Bu beyin müşteriye dokunsaydı ilk nerede çalışırdı? (tek paragraf; OV.6'ya köprü)", tur: uzun_metin, zorunlu: true}
+    - {anahtar: ilk_asistan_adayi, soru: "Bu beyin müşteriye dokunsaydı ilk nerede çalışırdı?", aciklama: "Tek paragrafta, müşteriyle konuşan bir asistanın bu bilgiyle ilk hangi işi yapabileceğini yaz.", ornek: "Görüşmeler arasında danışanların sık sorduğu beslenme sorularına ilk cevabı verirdi; sağlıkla ilgili sorularda beni çağırırdı.", etiket: "İlk asistan adayı", olcu: "Bu beyin müşteriye dokunsaydı ilk nerede çalışırdı? Tek paragraf.", tur: uzun_metin, zorunlu: true}
   tek_olcut: {soru: "Bu katmanda ayda kaç saat kazanıyorsun?", aciklama: "Ölçümünden çıkan aylık kazancı saat olarak yaz.", etiket: "Tek ölçütüm", olcu: "Bu katmanda aylık kazandığım saat", tur: sayi, sonradan_doldurulur: false}
   bagimli: [O2, O3]
   ghl:

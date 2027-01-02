@@ -1,15 +1,15 @@
 // Bölüm tanımları ve GHL yansıması testleri. Çalıştırma: npm run test:dosyam
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cleanData, fieldKeyFromName, getSection, loadSections, missingRequired, modules, outboxFor } from "../../src/lib/dosyam/sections";
+import { cleanData, fieldKeyFromName, getSection, loadSections, missingRequired, modules, outboxFor, renderSection } from "../../src/lib/dosyam/sections";
 
-test("tanımlar: 51 bölüm (Free/BB/G dahil, en başta), anahtarlar tekil", () => {
+test("tanımlar: 52 bölüm (Free/BB/G dahil, en başta), anahtarlar tekil", () => {
   const all = loadSections();
-  assert.equal(all.length, 51);
+  assert.equal(all.length, 52);
   assert.equal(new Set(all.map((s) => s.anahtar)).size, all.length);
   assert.ok(getSection("R2") && getSection("BUYUME_DONGUM"));
   // 2026-10-26: FREE_BB_G yüklenmiyordu → Free/BB/G sayfaları 404. Free, Buradan Başla ve G dosyada ve ilk sırada.
-  for (const k of ["FREE2", "FREE4B", "BB1", "G1", "G2"]) assert.ok(getSection(k), k);
+  for (const k of ["FREE2", "FREE4B", "BB1", "G1", "G2", "G6B"]) assert.ok(getSection(k), k);
   assert.equal(all[0].anahtar.startsWith("FREE"), true);
   assert.ok(!modules().some((m) => m.sections.some((s) => s.anahtar === "BUYUME_DONGUM")));
 });
@@ -62,4 +62,33 @@ test("Harita tamam etiketi yalnız 9 satırın hepsi onaylıyken", () => {
 
 test("1. partide GHL alanı olmayan bölüm kuyruğa bir şey koymaz", () => {
   assert.deepEqual(outboxFor(getSection("W1")!, 1, {}, new Set()), []);
+});
+
+test("seçenek adı: kayıtlı değer aynı kalır, öğrenci adı görür; her adın bir seçeneği var", () => {
+  const w1 = getSection("W1")!;
+  const data = cleanData(w1, { donulecek_o_dersi: "OV.3" });
+  assert.equal(data.donulecek_o_dersi, "OV.3");
+  assert.match(renderSection(w1, data), /: Teklif$/m);
+  for (const s of loadSections())
+    for (const f of s.alanlar)
+      if (f.secenek_adlari) assert.deepEqual(Object.keys(f.secenek_adlari).sort(), [...(f.secenekler ?? [])].sort());
+});
+
+test("türetilen satır: 'İlk açığım' cevabı dört işten birini verir, öğrenciye sorulmaz", () => {
+  const g6b = getSection("G6B")!;
+  const beklenen: Record<string, string> = {
+    "ben geç döndüm": "satış",
+    "fiyattan sonra sustu": "satış",
+    "ne sunduğumu anlamadı": "iş geliştirme",
+    "bir kez geldi, bir daha gelmedi": "operasyon",
+    "bana yazan çok az": "pazarlama",
+  };
+  for (const [cevap, is] of Object.entries(beklenen)) {
+    const metin = renderSection(g6b, cleanData(g6b, { ilk_acik: cevap }));
+    assert.equal(metin, `İlk açığım: ${cevap}\nİlk bakacağım iş: ${is}`);
+  }
+  assert.doesNotMatch(renderSection(g6b, cleanData(g6b, { takip_kurali: "K" })), /İlk bakacağım iş/);
+  for (const s of loadSections())
+    for (const f of s.alanlar)
+      if (f.turev) assert.deepEqual(Object.keys(f.turev.degerler).sort(), [...(f.secenekler ?? [])].sort());
 });
