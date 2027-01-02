@@ -434,7 +434,11 @@
    "User Invited To Channel": "Kullanıcı kanala davet edildi",
    "User invited to channel": "Kullanıcı kanala davet edildi",
    "User Invited to Channel": "Kullanıcı kanala davet edildi",
-   "Instant": "Anında"
+   "Instant": "Anında",
+   "Merge contact": "Kişileri birleştir",
+   "Merge Contact": "Kişileri birleştir",
+   "Email verification": "E-posta doğrulama",
+   "Email Verification": "E-posta doğrulama"
   },
   "_rules_note": "Tuvaldeki tetikleyici ve koşul özetleri (uygulama İngilizce kelimeleri kodda birleştiriyor: get-trigger-description, WorkflowTreeV2). Yalnız bu çerçevede; değer tırnak ya da köşeli ayraçla başlamalı. Yükleyici bir kuraldan sonra en çok bir kural daha uygular.",
   "rules": [
@@ -537,6 +541,14 @@
    [
     "^Associate records with (.{1,40})$",
     "Kayıtları şununla ilişkilendir: $1"
+   ],
+   [
+    "^Add associated record\\(s\\) of an opportunity\\b.*$",
+    "Fırsata ilişkili kayıt ekle"
+   ],
+   [
+    "^Remove associated record\\(s\\) of an opportunity\\b.*$",
+    "Fırsatın ilişkili kayıtlarını kaldır"
    ]
   ]
  },
